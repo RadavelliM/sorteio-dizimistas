@@ -7,7 +7,7 @@ const validTither = () => ({
   neighborhood: "Centro",
   street: "Rua A",
   housenumber: "10",
-  phone: "(11) 99999-9999",
+  phone: "(11) 9 0000-0000",
   category: "Feminino",
 });
 
@@ -23,6 +23,7 @@ describe("validação dizimistas", () => {
       name: "Maria",
       surname: "Oliveira",
       housenumber: 10,
+      phone: "(11) 9 0000-0000",
     });
   });
 
