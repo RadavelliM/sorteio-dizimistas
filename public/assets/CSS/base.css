@@ -27,3 +27,12 @@ input {
 input:focus {
   border: 2px solid rgb(42, 24, 24) !important;
 }
+
+.opacity {
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 8888;
+  width: 100%;
+  position: absolute;
+  transition: 200ms;
+  overflow-y: hidden;
+}

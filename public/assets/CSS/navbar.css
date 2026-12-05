@@ -38,6 +38,11 @@ nav .churchImage {
   margin-bottom: 10px;
   border-radius: 50px;
   margin-right: 20px;
+  transition: 500ms;
+}
+
+.menu .menuButton:hover .line {
+  background-color: grey;
 }
 
 .sidenav {
@@ -46,7 +51,7 @@ nav .churchImage {
   position: fixed;
   top: 0;
   right: 0;
-  background-color: #481e1e;
+  background-color: rgb(69, 35, 35);
   overflow-x: hidden;
   transition: 1s;
   cursor: auto;
@@ -60,6 +65,10 @@ nav .churchImage {
   display: block;
   transition: 500ms;
   margin-left: 15px;
+}
+
+.sidenav a:hover {
+  color: grey;
 }
 
 .closebutton {

@@ -14,8 +14,28 @@ const openNavBar = () => {
     ) {
       const getMenu = (document.querySelector(".sidenav").style.width =
         "250px");
+
+      createOpacity();
     }
   });
+};
+
+const createOpacity = () => {
+  const body = document.body;
+  const bodyStyle = window.getComputedStyle(body);
+  const height = bodyStyle.height;
+  const layer = document.createElement("div");
+  layer.setAttribute("class", "opacity");
+  layer.style.height = height;
+  document.body.appendChild(layer);
+  body.style.overflow = "hidden";
+};
+
+const removeOpacity = () => {
+  const opacity = document.querySelector(".opacity");
+  opacity.remove();
+  const body = document.body;
+  body.style.overflow = "scroll";
 };
 
 const closeNavBar = () => {
@@ -23,6 +43,8 @@ const closeNavBar = () => {
     .querySelector(".closebutton")
     .addEventListener("click", (e) => {
       const getMenu = (document.querySelector(".sidenav").style.width = "0px");
+
+      removeOpacity();
     });
 };
 
@@ -33,6 +55,7 @@ const closeNavBarOnResize = () => {
 
     if (getStyle.width > "0") {
       getMenu.style.width = "0px";
+      removeOpacity();
     }
   });
 };
@@ -49,6 +72,7 @@ const closeNavbarOnClickOutside = () => {
 
       if (getStyle.width > "0") {
         getMenu.style.width = "0px";
+        removeOpacity();
       }
     }
   });
