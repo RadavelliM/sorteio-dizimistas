@@ -6,6 +6,7 @@
     <link rel="icon" type="image/x-icon" href="/assets/images/imageicon.jpeg">
     <link rel="stylesheet" href="/assets/CSS/visualizer.css">
     <link rel="stylesheet" href="/assets/CSS/base.css" />
+    <script defer src="/assets/JS/frontend/base.js"></script>
     <title>VISUALIZAR DIZIMISTAS</title>
 </head>
 <body>
@@ -38,7 +39,7 @@
 
                 <% if (dizimistas.length > 0) { %>
 
-                <table border="1" align="center">
+                <table border="1" align="center" cellspacing="0" cellpadding="0">
                     <thead>
                         <tr>
                             <th>Código</th>
@@ -64,12 +65,12 @@
                                     <td> <%= dizimista.dizimista_rua %> </td>
                                     <td> <%= dizimista.dizimista_numero_casa %> </td>
                                     <td> <%= dizimista.dizimista_categoria %> </td>
-                                    <td>
+                                    <td class="tableActions">
                                         <a href="/cadastro-geral/editar/<%= dizimista.dizimista_id %>">
-                                            <img class="image" src="/assets/IMAGES/edit.svg" alt="">
+                                            <img class="image edit" src="/assets/IMAGES/edit.svg" alt="Editar">
                                         </a>
                                         <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
-                                            <img data-id="<%= dizimista.dizimista_id %>" class="image delete" src="/assets/IMAGES/delete.svg" alt="">
+                                            <img data-id="<%= dizimista.dizimista_id %>" class="image remove" src="/assets/IMAGES/delete.svg" alt="Excluir">
                                         </a>
                                     </td>
                                 </tr>
