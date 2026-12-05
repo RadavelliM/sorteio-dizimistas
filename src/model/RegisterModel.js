@@ -23,11 +23,12 @@ class TitherModel {
     const regexNumber = /^\d+$/;
     const regexPhone = /^\(\d{2}\) 9 \d{4}-\d{4}$/;
 
-    if (!this.body.code || isNaN(this.body.code)) {
-      this.errors.push("O código deve ser um valor numérico válido.");
-    }
     if (!String(this.body.code).match(regexNumber) || this.body.code < 1) {
       this.errors.push("Esse formato de número de código é inválido");
+    }
+
+    if (this.body.code > 100000) {
+      this.errors.push("O código não deve ultrapassar 100.000");
     }
 
     if (!this.body.name) this.errors.push("O nome é obrigatório.");

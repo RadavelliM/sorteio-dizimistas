@@ -35,7 +35,11 @@ class Validator {
         code,
         "O código deve ser um número inteiro maior que zero!",
       );
-    }
+    } else if (this.code > 100000)
+      this.CreateFieldErrorMessage(
+        code,
+        "O código não deve ser maior que 100.000",
+      );
 
     if (!this.name) this.CreateFieldErrorMessage(nome, "Nome Inválido!");
 
