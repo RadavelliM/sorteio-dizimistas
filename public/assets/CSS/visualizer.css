@@ -1,13 +1,23 @@
 .visualizerArea {
-  display: grid;
-  place-self: center;
-
   margin-top: 40px;
+}
+
+.crudTither {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px;
 }
 
 .visualizerInfos {
   margin-bottom: 40px;
   text-align: center;
+}
+
+.listAllRegisterWarning {
+  display: grid;
+  place-self: center;
 }
 
 .listAllRegisterWarning h1 {
@@ -99,6 +109,36 @@ td a:hover {
   text-align: center;
   display: grid;
   place-self: center;
+}
+
+.selected td {
+  background-color: rgb(205, 232, 255) !important;
+}
+
+.selected {
+  border: 2px solid rgb(0, 117, 255);
+}
+
+.select {
+  width: 28px;
+  height: 28px;
+}
+
+.titherOptions button {
+  width: 200px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.removeSelected:enabled {
+  background-color: rgb(211, 0, 0);
+  color: white;
+}
+
+.removeSelected:disabled {
+  cursor: not-allowed;
 }
 
 @media (max-width: 1100px) {

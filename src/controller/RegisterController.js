@@ -108,8 +108,8 @@ exports.Update = async (req, res) => {
 exports.Delete = async (req, res) => {
   try {
     const { id } = req.params;
-    const call = await this.GetId(id);
 
+    const call = await this.GetId(id);
     if (call) {
       req.flash("error", "Nenhum dizimista com este id foi encontrado");
       return res.redirect("/cadastro-geral/editar/");
@@ -122,6 +122,35 @@ exports.Delete = async (req, res) => {
     }
 
     req.flash("success", "Dizimista excluído com sucesso!");
+    return res.redirect("/cadastro-geral/editar/");
+  } catch (e) {
+    console.log(e);
+    req.flash("error", "Erro interno ao excluir.");
+    res.redirect("/cadastro-geral/editar");
+  }
+};
+
+exports.DeleteChain = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const arrayid = id.split(",");
+
+    for (const number of arrayid) {
+      const call = await this.GetId(number);
+      if (call) {
+        req.flash("error", `O id ${number} não foi encontrado`);
+        return res.redirect("/cadastro-geral/editar/");
+      }
+    }
+
+    const sucesso = await TitherModel.deleteChain(arrayid);
+    if (!sucesso) {
+      req.flash("error", "Não foi possível excluir o registro.");
+      return res.redirect("/cadastro-geral/editar/");
+    }
+
+    req.flash("success", "Dizimistas excluídos com sucesso!");
     return res.redirect("/cadastro-geral/editar/");
   } catch (e) {
     console.log(e);

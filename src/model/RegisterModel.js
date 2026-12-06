@@ -136,6 +136,22 @@ class TitherModel {
     }
   }
 
+  static async deleteChain(id) {
+    try {
+      const db = await openDb();
+
+      for (const number of id) {
+        await db.run("DELETE FROM DIZIMISTAS_TOTAIS WHERE dizimista_id = ?", [
+          number,
+        ]);
+      }
+      return true;
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  }
+
   async Update(id) {
     this.valida();
     if (this.errors.length > 0) return;

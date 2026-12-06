@@ -17,6 +17,10 @@ router.get("/cadastro-geral", RegisterController.Register);
 router.post("/cadastro-geral", RegisterController.Cadastrar);
 router.get("/cadastro-geral/editar", RegisterController.GetAll);
 router.get("/cadastro-geral/editar/excluir/:id", RegisterController.Delete);
+router.get(
+  "/cadastro-geral/editar/excluirvarios/:id",
+  RegisterController.DeleteChain,
+);
 router.get("/cadastro-geral/editar/:id", RegisterController.Edit);
 router.post("/cadastro-geral/editar/:id", RegisterController.Update);
 
