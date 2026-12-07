@@ -1,4 +1,5 @@
 const removeSelected = document.querySelector(".removeSelected");
+const insertSelected = document.querySelector(".insertSelected");
 const checkbox = document.querySelectorAll(".select");
 
 let entriesChecked = 0;
@@ -6,8 +7,10 @@ let entriesChecked = 0;
 const enableDisableAllButtons = () => {
   if (entriesChecked > 0) {
     removeSelected.disabled = false;
+    insertSelected.disabled = false;
   } else {
     removeSelected.disabled = true;
+    insertSelected.disabled = true;
   }
 };
 
@@ -52,5 +55,13 @@ const sendDeletions = () => {
   });
 };
 
-sendDeletions();
+const sendInsertions = () => {
+  insertSelected.addEventListener("click", (e) => {
+    const id = getAllSelectedRows();
+    window.location.href = `/cadastro-mensal/cadastrarvarios/${id}`;
+  });
+};
+
 selectRow();
+sendDeletions();
+sendInsertions();

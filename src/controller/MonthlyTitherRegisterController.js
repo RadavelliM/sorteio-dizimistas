@@ -44,6 +44,49 @@ exports.Cadastrar = async (req, res) => {
   }
 };
 
+exports.CadastrarVarios = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const arrayid = id.split(",");
+
+    for (const number of arrayid) {
+      const consultation = await MonthlyTitherRegisterModel.Consultar(number);
+      const monthlyConsultation =
+        await MonthlyTitherRegisterModel.ConsultarMes(number);
+
+      if (consultation.length < 1) {
+        req.flash(
+          "error",
+          `Nenhum dizimista com o id ${number} foi encontrado`,
+        );
+        return res.redirect("/cadastro-geral/editar/");
+      }
+
+      if (monthlyConsultation.length > 0) {
+        req.flash(
+          "error",
+          `O dizimista ${number} já está participando do sorteio`,
+        );
+        return res.redirect("/cadastro-geral/editar/");
+      }
+    }
+
+    const Register = new MonthlyTitherRegisterModel(arrayid);
+    await Register.CadastrarVarios();
+
+    if (Register.errors.length > 0) {
+      req.flash("error", Register.errors);
+      return res.redirect("/cadastro-mensal");
+    }
+
+    req.flash("success", "Participantes adicionados com sucesso!");
+    return res.redirect("/cadastro-geral/editar/");
+  } catch (e) {
+    console.log(`Erro interno: ${e}`);
+  }
+};
+
 exports.GetAll = async (req, res) => {
   try {
     const dizimistas = await MonthlyTitherRegisterModel.GetAll();

@@ -17,6 +17,23 @@ class MonthlyTither {
     }
   }
 
+  validaArray() {
+    const regex = /^\d+$/;
+
+    for (const number of this.body) {
+      if (!number || isNaN(number)) {
+        this.errors.push(
+          `O código deve ser um valor numérico válido. - ${number}`,
+        );
+      }
+      if (!String(number).match(regex) || number < 1) {
+        this.errors.push(
+          `Esse formato de número de código é inválido - ${number}`,
+        );
+      }
+    }
+  }
+
   static async Consultar(id) {
     try {
       const db = await openDb();
@@ -52,6 +69,24 @@ class MonthlyTither {
         "INSERT INTO DIZIMISTAS_MENSAIS (dizimista_do_mes_id) VALUES (?)",
         [this.body.titherId],
       );
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  }
+
+  async CadastrarVarios() {
+    this.validaArray();
+    if (this.errors.length > 0) return;
+    try {
+      const db = await openDb();
+
+      for (const number of this.body) {
+        await db.run(
+          "INSERT INTO DIZIMISTAS_MENSAIS (dizimista_do_mes_id) VALUES (?)",
+          [number],
+        );
+      }
     } catch (e) {
       console.error(e);
       return false;

@@ -124,7 +124,12 @@ td a:hover {
   height: 28px;
 }
 
+.titherOptions {
+  display: grid;
+}
+
 .titherOptions button {
+  margin-top: 25px;
   width: 200px;
   height: 40px;
   border-radius: 10px;
@@ -138,6 +143,14 @@ td a:hover {
 }
 
 .removeSelected:disabled {
+  cursor: not-allowed;
+}
+
+.insertSelected:enabled {
+  background-color: rgb(0, 168, 0);
+}
+
+.insertSelected:disabled {
   cursor: not-allowed;
 }
 

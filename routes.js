@@ -26,6 +26,10 @@ router.post("/cadastro-geral/editar/:id", RegisterController.Update);
 
 router.get("/cadastro-mensal", MonthlyTitherRegisterController.MonthlyRegister);
 router.post("/cadastro-mensal", MonthlyTitherRegisterController.Cadastrar);
+router.get(
+  "/cadastro-mensal/cadastrarvarios/:id",
+  MonthlyTitherRegisterController.CadastrarVarios,
+);
 router.get("/cadastro-mensal/editar", MonthlyTitherRegisterController.GetAll);
 router.get(
   "/cadastro-mensal/editar/excluir/:id",
