@@ -98,6 +98,20 @@ class Validator {
     });
   }
 
+  CleanAllPreviousBackendMessages() {
+    const successMessage = document
+      .querySelectorAll(".successMessage")
+      .forEach((entries) => {
+        entries.remove();
+      });
+
+    const errorMessages = document
+      .querySelectorAll(".errorMessage")
+      .forEach((entries) => {
+        entries.remove();
+      });
+  }
+
   Submit() {
     if (this.errors !== 0) return;
     formSubmit.submit();
@@ -108,6 +122,7 @@ submit.addEventListener("click", (e) => {
   e.preventDefault();
   const validator = new Validator();
   validator.CleanAllPreviousErrorMessages();
+  validator.CleanAllPreviousBackendMessages();
   validator.Validate();
   validator.Submit();
 });

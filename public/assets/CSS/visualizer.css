@@ -1,3 +1,10 @@
+:root {
+  --green-background-color-normal: rgb(0, 168, 0);
+  --green-background-color-hover: rgb(0, 128, 0);
+  --red-background-color-normal: rgb(211, 0, 0);
+  --red-background-color-hover: rgb(142, 0, 0);
+}
+
 .visualizerArea {
   margin-top: 40px;
 }
@@ -66,15 +73,25 @@ td a:hover {
 }
 
 .edit {
-  background-color: rgb(0, 168, 0);
+  background-color: var(--green-background-color-normal);
   padding: 5px;
   border-radius: 8px;
+  transition: 500ms;
+}
+
+.edit:hover {
+  background-color: var(--green-background-color-hover);
 }
 
 .remove {
-  background-color: rgb(211, 0, 0);
+  background-color: var(--red-background-color-normal);
   padding: 5px;
   border-radius: 8px;
+  transition: 500ms;
+}
+
+.remove:hover {
+  background-color: var(--red-background-color-hover);
 }
 
 .image {
@@ -116,7 +133,8 @@ td a:hover {
 }
 
 .selected {
-  border: 2px solid rgb(0, 117, 255);
+  border-bottom: 2px solid rgb(0, 117, 255);
+  border-top: 2px solid rgb(0, 117, 255);
 }
 
 .select {
@@ -135,23 +153,34 @@ td a:hover {
   border-radius: 10px;
   border: none;
   cursor: pointer;
+  transition: 500ms;
+  display: inline-block;
+}
+
+.titherOptions button:enabled:hover {
+  transform: translateX(-10px);
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 .removeSelected:enabled {
-  background-color: rgb(211, 0, 0);
+  background-color: var(--red-background-color-normal);
   color: white;
 }
 
-.removeSelected:disabled {
-  cursor: not-allowed;
+.removeSelected:enabled:hover {
+  background-color: var(--red-background-color-hover);
 }
 
 .insertSelected:enabled {
-  background-color: rgb(0, 168, 0);
+  background-color: var(--green-background-color-normal);
+  color: white;
 }
 
-.insertSelected:disabled {
-  cursor: not-allowed;
+.insertSelected:enabled:hover {
+  background-color: var(--green-background-color-hover);
 }
 
 @media (max-width: 1100px) {
