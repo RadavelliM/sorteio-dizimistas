@@ -102,7 +102,12 @@ class TitherModel {
     try {
       const db = await openDb();
       return await db.all(
-        "SELECT * FROM DIZIMISTAS_TOTAIS ORDER BY dizimista_date DESC",
+        `
+          SELECT * FROM DIZIMISTAS_TOTAIS DT
+          LEFT JOIN DIZIMISTAS_MENSAIS DM
+          ON DT.dizimista_id = DM.dizimista_do_mes_id
+          ORDER BY dizimista_date DESC
+        `,
       );
     } catch (e) {
       console.error(e);
