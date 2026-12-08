@@ -134,3 +134,33 @@ exports.MonthlyDelete = async (req, res) => {
     console.log(e);
   }
 };
+
+exports.DeleteChain = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const arrayid = id.split(",");
+
+    for (const number of arrayid) {
+      const call = await this.MonthlyGetById(number);
+      if (call) {
+        req.flash(
+          "error",
+          `Nenhum dizimista com o código ${number} foi encontrado`,
+        );
+        return res.redirect("/cadastro-mensal/editar/");
+      }
+    }
+
+    const dizimista = await MonthlyTitherRegisterModel.DeleteChain(arrayid);
+    if (dizimista) {
+      req.flash("success", "Participantes excluídos com sucesso!");
+      return res.redirect("/cadastro-mensal/editar");
+    }
+
+    req.flash("error", "Erro ao tentar excluir dizimistas");
+    return res.redirect("/cadastro-mensal/editar");
+  } catch (e) {
+    console.log(e);
+  }
+};

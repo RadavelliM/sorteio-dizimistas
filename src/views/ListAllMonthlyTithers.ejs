@@ -37,42 +37,53 @@
 
                 <% if (dizimistas.length > 0) { %>
 
-                <table border="1" align="center">
-                    <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th>Nome</th>
-                            <th>Sobrenome</th>
-                            <th>Telefone</th>
-                            <th>Bairro</th>
-                            <th>Rua</th>
-                            <th>Número</th>
-                            <th>Categoria</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
+                <div class="crudTither">
 
-                    <tbody>
-                            <% dizimistas.forEach(dizimista => { %>
-                                <tr>
-                                    <td> <%= dizimista.dizimista_id %> </td>
-                                    <td> <%= dizimista.dizimista_nome %> </td>
-                                    <td> <%= dizimista.dizimista_sobrenome %> </td>
-                                    <td> <%= dizimista.dizimista_bairro %> </td>
-                                    <td> <%= dizimista.dizimista_rua %> </td>
-                                    <td> <%= dizimista.dizimista_numero_casa %> </td>
-                                    <td> <%= dizimista.dizimista_telefone %> </td>
-                                    <td> <%= dizimista.dizimista_categoria %> </td>
-                                    <td>
-                                        <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
-                                            <img data-id="<%= dizimista.dizimista_id %>" class="image delete" src="/assets/IMAGES/delete.svg" alt="">
-                                        </a>
-                                    </td>
-                                </tr>
-                            <% }) %>
-                            
-                        </tbody>
+                    <table border="1" align="center" cellspacing="0" cellpadding="o">
+                        <thead>
+                            <tr>
+                                <th>Seleção</th>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Sobrenome</th>
+                                <th>Telefone</th>
+                                <th>Bairro</th>
+                                <th>Rua</th>
+                                <th>Número</th>
+                                <th>Categoria</th>
+                                <th>Opções</th>
+                            </tr>
+                        </thead>
+    
+                        <tbody>
+                                <% dizimistas.forEach(dizimista => { %>
+                                    <tr>
+                                        <td> <input class="select" type="checkbox" name="" id=""> </td>
+                                        <td> <%= dizimista.dizimista_id %> </td>
+                                        <td> <%= dizimista.dizimista_nome %> </td>
+                                        <td> <%= dizimista.dizimista_sobrenome %> </td>
+                                        <td> <%= dizimista.dizimista_bairro %> </td>
+                                        <td> <%= dizimista.dizimista_rua %> </td>
+                                        <td> <%= dizimista.dizimista_numero_casa %> </td>
+                                        <td> <%= dizimista.dizimista_telefone %> </td>
+                                        <td> <%= dizimista.dizimista_categoria %> </td>
+                                        <td>
+                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
+                                                <img data-id="<%= dizimista.dizimista_id %>" class="image remove" src="/assets/IMAGES/delete.svg" alt="">
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                                
+                            </tbody>
                     </table>
+                            
+                    <div class="titherOptions">
+                        <button class="removeSelected" disabled>Excluir Selecionados</button>
+                    </div>
+                    
+                </div>
+
 
                     <% } else { %>
 
@@ -92,6 +103,7 @@
         <%- include('common/footer') %>
 
     <script src="/assets/JS/validators/conrfirmExclusionMonthlyTither.js"></script>
+    <script src="/assets/JS/frontend/monthlySelect.js"></script>
 
 </body>
 </html>

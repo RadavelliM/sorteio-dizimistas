@@ -98,8 +98,10 @@ class MonthlyTither {
       const db = await openDb();
       return await db.all(
         `
-          SELECT * FROM DIZIMISTAS_MENSAIS DM INNER JOIN DIZIMISTAS_TOTAIS DT 
-          ON DM.dizimista_do_mes_id = dizimista_id ORDER BY dizimista_date DESC
+          SELECT * FROM DIZIMISTAS_MENSAIS DM 
+          INNER JOIN DIZIMISTAS_TOTAIS DT 
+          ON DM.dizimista_do_mes_id = dizimista_id 
+          ORDER BY dizimista_date DESC
         `,
       );
     } catch (e) {
@@ -132,6 +134,25 @@ class MonthlyTither {
         `,
         [id],
       );
+      return true;
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  }
+
+  static async DeleteChain(id) {
+    try {
+      const db = await openDb();
+
+      for (const number of id) {
+        await db.run(
+          `
+            DELETE FROM DIZIMISTAS_MENSAIS WHERE dizimista_do_mes_id = ?
+          `,
+          [number],
+        );
+      }
       return true;
     } catch (e) {
       console.error(e);

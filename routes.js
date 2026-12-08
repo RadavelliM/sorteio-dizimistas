@@ -35,6 +35,10 @@ router.get(
   "/cadastro-mensal/editar/excluir/:id",
   MonthlyTitherRegisterController.MonthlyDelete,
 );
+router.get(
+  "/cadastro-mensal/editar/excluirvarios/:id",
+  MonthlyTitherRegisterController.DeleteChain,
+);
 
 router.get("/sorteio-geral", RaffleGeneral.RaffleGeneral);
 
