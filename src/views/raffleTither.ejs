@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/assets/CSS/base.css" />
     <link rel="stylesheet" href="/assets/CSS/raffleTither.css">
-    <link rel="stylesheet" href="/assets/CSS/visualizer.css">
     <link rel="icon" type="image/x-icon" href="/assets/images/imageicon.jpeg">
     <script defer src="/assets/JS/frontend/base.js"></script>
     <title>SORTEIO DIZIMISTAS</title>
@@ -46,9 +45,11 @@
                             <button id="buttonSpin">Girar Roleta de Dizimistas!</button>
                         </div>
     
+                        <div id="visor"></div>
+
                         <div class="wheel-container">
                             <div class="pointer"></div>
-                            <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                            <canvas id="wheelCanvas"></canvas>
                         </div>
     
                         <div id="resultModal" class="result">
@@ -107,121 +108,150 @@
     <%- include('common/footer') %>
 
 <script>
+(() => {
 
-    
-const dizimistasData = <%- JSON.stringify(dizimistas) %>;
+  const tithers = <%- JSON.stringify((typeof dizimistas !== 'undefined' && dizimistas ? dizimistas : []).map(d => ({
+    dizimista_id: d.dizimista_id,
+    dizimista_nome: d.dizimista_nome,
+    dizimista_categoria: d.dizimista_categoria
+  }))).replace(/</g, '\\u003c') %>;
 
-const raffleCategory = document.querySelector('.raffleCategory').innerHTML = dizimistasData[0].dizimista_categoria
+  const canvas = document.getElementById('wheelCanvas');
+  if (!canvas || tithers.length < 2) return;
 
+  const COLORS = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71'];
+  const MAX_SLICES = 180;
+  const MAX_NAMES = 100;
+  const FULL_TURN = Math.PI * 2;
 
-const canvas = document.getElementById("wheelCanvas");
-const ctx = canvas.getContext("2d");
-const buttonSpin = document.getElementById("buttonSpin");
-const winnerNameDisplay = document.getElementById("winnerName");
+  const ctx = canvas.getContext('2d');
+  const button = document.getElementById('buttonSpin');
+  const display = document.getElementById('visor');
+  const winnerName = document.getElementById('winnerName');
+  const idField = document.getElementById('invisible');
+  const confirmButton = document.getElementById('confirmSubmit');
+  const total = tithers.length;
 
-const PALETTE = [
-  "#3498db",
-  "#e67e22",
-  "#9b59b6",
-  "#f1c40f",
-  "#1abc9c",
-  "#e74c3c",
-  "#34495e",
-  "#2ecc71",
-];
+  let rotation = 0;
 
-const slices = dizimistasData.length;
-let isSpinning = false;
+  document.querySelector('.raffleCategory').textContent = tithers[0].dizimista_categoria;
 
-function drawWheel() {
-  const width = canvas.width;
-  const height = canvas.height;
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const radius = width / 2;
-  const sliceAngle = (2 * Math.PI) / slices;
+  const getLabel = (d) => `${d.dizimista_id} - ${d.dizimista_nome}`;
 
-  ctx.clearRect(0, 0, width, height);
+  function getSliceColor(i, count) {
+    if (i === count - 1 && i % COLORS.length === 0) return COLORS[1];
+    return COLORS[i % COLORS.length];
+  }
 
-  for (let i = 0; i < slices; i++) {
-    const startAngle = i * sliceAngle;
-    const endAngle = startAngle + sliceAngle;
+  function truncate(text, maxWidth) {
+    if (ctx.measureText(text).width <= maxWidth) return text;
+    while (text.length > 1 && ctx.measureText(text + '…').width > maxWidth) {
+      text = text.slice(0, -1);
+    }
+    return text + '…';
+  }
 
-    ctx.fillStyle = PALETTE[i % PALETTE.length];
+  function draw() {
+    const size = canvas.clientWidth;
+    const scale = window.devicePixelRatio || 1;
+    canvas.width = canvas.height = Math.round(size * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const center = size / 2;
+    const radius = center - 4;
+    const slices = Math.min(total, MAX_SLICES);
+    const angle = FULL_TURN / slices;
+
+    ctx.translate(center, center);
+    ctx.rotate(rotation - Math.PI / 2);
+
+    for (let i = 0; i < slices; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, i * angle, (i + 1) * angle);
+      ctx.closePath();
+      ctx.fillStyle = getSliceColor(i, slices);
+      ctx.fill();
+    }
+
+    if (total <= MAX_NAMES) {
+      const fontSize = Math.max(8, Math.min(18, radius * angle * 0.6));
+      ctx.font = `bold ${fontSize}px sans-serif`;
+      ctx.fillStyle = '#111';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      tithers.forEach((d, i) => {
+        ctx.save();
+        ctx.rotate((i + 0.5) * angle);
+        ctx.fillText(truncate(getLabel(d), radius * 0.8 - 30), radius - 26, 0);
+        ctx.restore();
+      });
+    }
 
     ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
-    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-    ctx.closePath();
+    ctx.arc(0, 0, radius * 0.1, 0, FULL_TURN);
+    ctx.fillStyle = '#fff';
     ctx.fill();
 
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
-
-    ctx.save();
-    ctx.translate(centerX, centerY);
-    ctx.rotate(startAngle + sliceAngle / 2);
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#ffffff";
-
-    const fontSize = slices > 20 ? 10 : slices > 10 ? 14 : 18;
-    ctx.font = `bold ${fontSize}px sans-serif`;
-
-    const fullName = `${dizimistasData[i].dizimista_id} - ${dizimistasData[i].dizimista_nome}`;
-    ctx.fillText(fullName.trim(), radius - 15, 6);
-    ctx.restore();
+    updateDisplay();
   }
-}
 
-buttonSpin.addEventListener("click", () => {
-  if (isSpinning || slices < 2) return;
+  function getIndexAtPointer() {
+    const a = ((-rotation % FULL_TURN) + FULL_TURN) % FULL_TURN;
+    return Math.floor(a / FULL_TURN * total) % total;
+  }
 
-  isSpinning = true;
-  buttonSpin.disabled = true;
-  winnerNameDisplay.textContent = "Girando";
-
-  const extraDegrees = Math.floor(Math.random() * 360);
-  const totalRotationDegrees = 360 * 5 + extraDegrees;
-  const duration = 4000;
-  const startTimestamp = performance.now();
-
-  function animateWheel(now) {
-    const elapsed = now - startTimestamp;
-    const progress = Math.min(elapsed / duration, 1);
-    const easeOut = 1 - Math.pow(1 - progress, 3);
-    const rotation = easeOut * totalRotationDegrees;
-
-    canvas.style.transform = `rotate(${rotation}deg)`;
-
-    if (progress < 1) {
-      requestAnimationFrame(animateWheel);
-    } else {
-      isSpinning = false;
-
-      const finalAngle = rotation % 360;
-      calculateWinner(finalAngle);
+  function updateDisplay() {
+    display.textContent = '';
+    const current = getIndexAtPointer();
+    const neighbors = total >= 5 ? 2 : 0;
+    for (let d = -neighbors; d <= neighbors; d++) {
+      const tither = tithers[(current + d + total) % total];
+      const item = document.createElement('span');
+      item.textContent = d === 0 ? getLabel(tither) : tither.dizimista_id;
+      if (d === 0) item.className = 'atual';
+      display.appendChild(item);
     }
   }
 
-  requestAnimationFrame(animateWheel);
-});
+  function getRandomInt(n) {
+    const limit = Math.floor(2 ** 32 / n) * n;
+    const buffer = new Uint32Array(1);
+    do { crypto.getRandomValues(buffer); } while (buffer[0] >= limit);
+    return buffer[0] % n;
+  }
 
-async function calculateWinner(finalAngle) {
-  await new Promise((resolve) => setTimeout(resolve, 4000));
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    confirmButton.disabled = true;
+    winnerName.textContent = 'Girando...';
 
-  const degreesPerSlice = 360 / slices;
-  const normalizedDegree = (360 - (finalAngle % 360) + 270) % 360;
-  const winningIndex = Math.floor(normalizedDegree / degreesPerSlice);
-  const winner = dizimistasData[winningIndex];
-  winnerNameDisplay.textContent = `${winner.dizimista_id} - ${winner.dizimista_nome}`;
+    const winner = getRandomInt(total);
+    const target = FULL_TURN - (winner + 0.5) / total * FULL_TURN;
+    const start = rotation % FULL_TURN;
+    const end = target + FULL_TURN * 6;
+    const duration = 5000;
+    const startTime = performance.now();
 
-  const confirmSubmit = document.querySelector('#confirmSubmit').disabled = false;
-}
+    function animateFrame(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 4);
+      rotation = start + (end - start) * eased;
+      draw();
+      if (t < 1) return requestAnimationFrame(animateFrame);
 
-drawWheel();
+      winnerName.textContent = getLabel(tithers[winner]);
+      idField.value = tithers[winner].dizimista_id;
+      confirmButton.disabled = false;
+    }
+    requestAnimationFrame(animateFrame);
+  });
 
+  window.addEventListener('resize', draw);
+  draw();
+})();
 </script>
+
 
 <script src="/assets/JS/frontend/raffleTithers.js"></script>
 <script src="/assets/JS/validators/titherRaffleFieldValidatorFirst.js"></script>
