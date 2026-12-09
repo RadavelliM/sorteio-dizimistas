@@ -128,7 +128,7 @@ class TitherModel {
     }
   }
 
-  static async getByCellPhone(cellphone, id = 0) {
+  static async getByCellPhone(cellphone) {
     try {
       const db = await openDb();
       return await db.all(

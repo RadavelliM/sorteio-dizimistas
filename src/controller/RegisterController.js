@@ -9,6 +9,27 @@ exports.Register = async (req, res) => {
   });
 };
 
+exports.GetId = async (id) => {
+  try {
+    const dizimistas = await TitherModel.getByID(id);
+    if (dizimistas.length > 0) return false;
+    return true;
+  } catch (e) {
+    console.log(e);
+    res.status(500).send("Erro ao carregar lista.");
+  }
+};
+
+exports.CheckCellphone = async (cellphone, id) => {
+  try {
+    const dizimistas = await TitherModel.getByCellPhone(cellphone, id);
+    return dizimistas;
+  } catch (e) {
+    console.log(e);
+    res.status(500).send("Erro ao carregar lista.");
+  }
+};
+
 exports.Cadastrar = async (req, res) => {
   try {
     const { code } = req.body;
@@ -43,17 +64,6 @@ exports.Cadastrar = async (req, res) => {
   }
 };
 
-exports.GetId = async (id) => {
-  try {
-    const dizimistas = await TitherModel.getByID(id);
-    if (dizimistas.length > 0) return false;
-    return true;
-  } catch (e) {
-    console.log(e);
-    res.status(500).send("Erro ao carregar lista.");
-  }
-};
-
 exports.GetAll = async (req, res) => {
   try {
     const dizimistas = await TitherModel.buscarTodos();
@@ -64,16 +74,6 @@ exports.GetAll = async (req, res) => {
         error: req.flash("error"),
       },
     });
-  } catch (e) {
-    console.log(e);
-    res.status(500).send("Erro ao carregar lista.");
-  }
-};
-
-exports.CheckCellphone = async (cellphone, id) => {
-  try {
-    const dizimistas = await TitherModel.getByCellPhone(cellphone, id);
-    return dizimistas;
   } catch (e) {
     console.log(e);
     res.status(500).send("Erro ao carregar lista.");
@@ -100,6 +100,7 @@ exports.Edit = async (req, res) => {
 exports.Update = async (req, res) => {
   try {
     const { id } = req.params;
+    const { phone } = req.body;
 
     const callId = await this.GetId(id);
     if (callId) {
@@ -107,10 +108,7 @@ exports.Update = async (req, res) => {
       return res.redirect("/cadastro-geral/editar/");
     }
 
-    const callCellphone = await this.CheckCellphone(
-      req.body.phone,
-      req.body.code,
-    );
+    const callCellphone = await this.CheckCellphone(phone);
 
     if (callCellphone.length > 0) {
       if (callCellphone[0].dizimista_id == id) {
