@@ -132,8 +132,8 @@ class TitherModel {
     try {
       const db = await openDb();
       return await db.all(
-        "SELECT * FROM DIZIMISTAS_TOTAIS WHERE dizimista_telefone = ? AND dizimista_id != ?",
-        [cellphone, id],
+        "SELECT dizimista_id FROM DIZIMISTAS_TOTAIS WHERE dizimista_telefone = ?",
+        [cellphone],
       );
     } catch (e) {
       console.error(e);

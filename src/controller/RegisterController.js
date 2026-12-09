@@ -21,7 +21,7 @@ exports.Cadastrar = async (req, res) => {
 
     const callCellphone = await this.CheckCellphone(req.body.phone);
 
-    if (callCellphone) {
+    if (callCellphone.length > 0) {
       req.flash("error", "Um dizimista com este telefone já está cadastrado.");
       return res.redirect("/cadastro-geral/");
     }
@@ -73,8 +73,7 @@ exports.GetAll = async (req, res) => {
 exports.CheckCellphone = async (cellphone, id) => {
   try {
     const dizimistas = await TitherModel.getByCellPhone(cellphone, id);
-    if (dizimistas.length > 0) return true;
-    return false;
+    return dizimistas;
   } catch (e) {
     console.log(e);
     res.status(500).send("Erro ao carregar lista.");
@@ -101,8 +100,8 @@ exports.Edit = async (req, res) => {
 exports.Update = async (req, res) => {
   try {
     const { id } = req.params;
-    const callId = await this.GetId(id);
 
+    const callId = await this.GetId(id);
     if (callId) {
       req.flash("error", "Nenhum dizimista com este id foi encontrado");
       return res.redirect("/cadastro-geral/editar/");
@@ -113,9 +112,15 @@ exports.Update = async (req, res) => {
       req.body.code,
     );
 
-    if (callCellphone) {
-      req.flash("error", "Um dizimista com este telefone já está cadastrado.");
-      return res.redirect(`/cadastro-geral/editar/${id}`);
+    if (callCellphone.length > 0) {
+      if (callCellphone[0].dizimista_id == id) {
+      } else {
+        req.flash(
+          "error",
+          "Um dizimista com este telefone já está cadastrado.",
+        );
+        return res.redirect(`/cadastro-geral/editar/${id}`);
+      }
     }
 
     const dizimista = new TitherModel(req.body);
