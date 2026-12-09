@@ -70,9 +70,9 @@ exports.GetAll = async (req, res) => {
   }
 };
 
-exports.CheckCellphone = async (cellphone) => {
+exports.CheckCellphone = async (cellphone, id) => {
   try {
-    const dizimistas = await TitherModel.getByCellPhone(cellphone);
+    const dizimistas = await TitherModel.getByCellPhone(cellphone, id);
     if (dizimistas.length > 0) return true;
     return false;
   } catch (e) {
@@ -108,7 +108,10 @@ exports.Update = async (req, res) => {
       return res.redirect("/cadastro-geral/editar/");
     }
 
-    const callCellphone = await this.CheckCellphone(req.body.phone);
+    const callCellphone = await this.CheckCellphone(
+      req.body.phone,
+      req.body.code,
+    );
 
     if (callCellphone) {
       req.flash("error", "Um dizimista com este telefone já está cadastrado.");
