@@ -145,11 +145,14 @@ class TitherModel {
     try {
       const db = await openDb();
 
-      for (const number of id) {
-        await db.run("DELETE FROM DIZIMISTAS_TOTAIS WHERE dizimista_id = ?", [
-          number,
-        ]);
-      }
+      const placeholders = id.map(() => "?").join(", ");
+
+      await db.run(
+        `
+          DELETE FROM DIZIMISTAS_TOTAIS WHERE dizimista_id IN (${placeholders})
+        `,
+        id,
+      );
       return true;
     } catch (e) {
       console.error(e);

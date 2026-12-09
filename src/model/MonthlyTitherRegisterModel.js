@@ -78,17 +78,33 @@ class MonthlyTither {
   async CadastrarVarios() {
     this.validaArray();
     if (this.errors.length > 0) return;
-    try {
-      const db = await openDb();
 
-      for (const number of this.body) {
+    const TAMANHO_LOTE = 500;
+    let db;
+
+    try {
+      db = await openDb();
+      await db.run("BEGIN");
+
+      for (let i = 0; i < this.body.length; i += TAMANHO_LOTE) {
+        const lote = this.body.slice(i, i + TAMANHO_LOTE);
+        const placeholders = lote.map(() => "(?)").join(",");
+
         await db.run(
-          "INSERT INTO DIZIMISTAS_MENSAIS (dizimista_do_mes_id) VALUES (?)",
-          [number],
+          `INSERT INTO DIZIMISTAS_MENSAIS (dizimista_do_mes_id) VALUES ${placeholders}`,
+          lote,
         );
       }
+
+      await db.run("COMMIT");
+      return true;
     } catch (e) {
       console.error(e);
+      if (db) {
+        try {
+          await db.run("ROLLBACK");
+        } catch (_) {}
+      }
       return false;
     }
   }
@@ -145,14 +161,12 @@ class MonthlyTither {
     try {
       const db = await openDb();
 
-      for (const number of id) {
-        await db.run(
-          `
-            DELETE FROM DIZIMISTAS_MENSAIS WHERE dizimista_do_mes_id = ?
-          `,
-          [number],
-        );
-      }
+      const placeholders = id.map(() => "?").join(",");
+
+      await db.run(
+        `DELETE FROM DIZIMISTAS_MENSAIS WHERE dizimista_do_mes_id IN (${placeholders})`,
+        id,
+      );
       return true;
     } catch (e) {
       console.error(e);
