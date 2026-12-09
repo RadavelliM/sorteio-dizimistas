@@ -128,6 +128,19 @@ class TitherModel {
     }
   }
 
+  static async getByCellPhone(cellphone) {
+    try {
+      const db = await openDb();
+      return await db.all(
+        "SELECT * FROM DIZIMISTAS_TOTAIS WHERE dizimista_telefone = ?",
+        [cellphone],
+      );
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  }
+
   static async deletar(id) {
     try {
       const db = await openDb();
