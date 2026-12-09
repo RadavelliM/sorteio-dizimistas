@@ -1,124 +1,163 @@
-const canvas = document.getElementById("wheelCanvas");
+const COLORS = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71"];
+const MAX_SLICES = 180;
+const MAX_NUMBER = 100000;
+const FULL_TURN = Math.PI * 2;
+
+const input = document.getElementById("maximo");
+const button = document.getElementById("start");
+const errorMessage = document.getElementById("warning");
+const display = document.getElementById("visor");
+const result = document.getElementById("resultado");
+const canvas = document.getElementById("roulette");
 const ctx = canvas.getContext("2d");
-const inputMaxNumber = document.getElementById("maxNumber");
-const btnSpin = document.getElementById("btnSpin");
-const winnerNumberDisplay = document.getElementById("winnerNumber");
 
-const PALETTE = [
-  "#3498db",
-  "#e67e22",
-  "#9b59b6",
-  "#f1c40f",
-  "#1abc9c",
-  "#e74c3c",
-  "#34495e",
-  "#2ecc71",
-];
-
-let totalSlices = 2;
-let currentAngle = 0;
+let total = 2;
+let isValid = false;
+let rotation = 0;
 let isSpinning = false;
 
-function drawWheel(slices) {
-  const width = canvas.width;
-  const height = canvas.height;
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const radius = width / 2;
-  const sliceAngle = (2 * Math.PI) / slices;
-
-  ctx.clearRect(0, 0, width, height);
-
-  for (let i = 0; i < slices; i++) {
-    const startAngle = i * sliceAngle;
-    const endAngle = startAngle + sliceAngle;
-
-    ctx.fillStyle = PALETTE[i % PALETTE.length];
-
-    ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
-    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
-
-    ctx.save();
-    ctx.translate(centerX, centerY);
-    ctx.rotate(startAngle + sliceAngle / 2);
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#ffffff";
-
-    const fontSize = slices > 30 ? 12 : slices > 15 ? 16 : 22;
-    ctx.font = `bold ${fontSize}px sans-serif`;
-
-    ctx.fillText(`${i + 1}`, radius - 20, 6);
-    ctx.restore();
-  }
+function getSliceColor(i, count) {
+  if (i === count - 1 && i % COLORS.length === 0) return COLORS[1];
+  return COLORS[i % COLORS.length];
 }
 
-inputMaxNumber.addEventListener("input", (e) => {
-  const value = parseInt(e.target.value, 10);
+function draw() {
+  const size = canvas.clientWidth;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = canvas.height = Math.round(size * scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
-  if (!isNaN(value) && value >= 2) {
-    totalSlices = value;
-    btnSpin.disabled = false;
-  } else {
-    totalSlices = 2;
-    btnSpin.disabled = true;
+  const center = size / 2;
+  const radius = center - 4;
+  const slices = Math.min(total, MAX_SLICES);
+  const angle = FULL_TURN / slices;
+
+  ctx.translate(center, center);
+  ctx.rotate(rotation - Math.PI / 2);
+
+  for (let i = 0; i < slices; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, radius, i * angle, (i + 1) * angle);
+    ctx.closePath();
+    ctx.fillStyle = getSliceColor(i, slices);
+    ctx.fill();
   }
 
-  winnerNumberDisplay.textContent = "-";
-  drawWheel(totalSlices);
-});
-
-btnSpin.addEventListener("click", () => {
-  if (isSpinning || totalSlices < 2) return;
-
-  isSpinning = true;
-  btnSpin.disabled = true;
-  inputMaxNumber.disabled = true;
-  winnerNumberDisplay.textContent = "Girando";
-
-  const extraDegrees = Math.floor(Math.random() * 360);
-  const totalRotationDegrees = 360 * 5 + extraDegrees;
-  const duration = 4000;
-  const startTimestamp = performance.now();
-
-  function animateWheel(now) {
-    const elapsed = now - startTimestamp;
-    const progress = Math.min(elapsed / duration, 1);
-
-    const easeOut = 1 - Math.pow(1 - progress, 3);
-    const rotation = easeOut * totalRotationDegrees;
-
-    canvas.style.transform = `rotate(${rotation}deg)`;
-
-    if (progress < 1) {
-      requestAnimationFrame(animateWheel);
-    } else {
-      isSpinning = false;
-      inputMaxNumber.disabled = false;
-      btnSpin.disabled = false;
-
-      currentAngle = rotation % 360;
-      calculateWinner(currentAngle, totalSlices);
+  if (isValid && total <= 100) {
+    const fontSize = Math.max(9, Math.min(22, radius * angle * 0.5));
+    ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
+    ctx.fillStyle = "#111";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < total; i++) {
+      ctx.save();
+      ctx.rotate((i + 0.5) * angle);
+      ctx.fillText(i + 1, radius - 26, 0);
+      ctx.restore();
     }
   }
 
-  requestAnimationFrame(animateWheel);
-});
+  ctx.beginPath();
+  ctx.arc(0, 0, radius * 0.18, 0, FULL_TURN);
+  ctx.fillStyle = "#fff";
+  ctx.fill();
 
-function calculateWinner(finalAngleDeg, slices) {
-  const degreesPerSlice = 360 / slices;
-
-  const normalizedDegree = (360 - (finalAngleDeg % 360) + 270) % 360;
-  const winningIndex = Math.floor(normalizedDegree / degreesPerSlice);
-
-  const winningNumber = winningIndex + 1;
-  winnerNumberDisplay.textContent = winningNumber;
+  updateDisplay();
 }
 
-drawWheel(totalSlices);
+function getNumberAtPointer() {
+  const a = ((-rotation % FULL_TURN) + FULL_TURN) % FULL_TURN;
+  return (Math.floor((a / FULL_TURN) * total) % total) + 1;
+}
+
+function updateDisplay() {
+  display.textContent = "";
+  if (!isValid) return;
+  const current = getNumberAtPointer();
+  const neighbors = total >= 5 ? 2 : 0;
+  for (let d = -neighbors; d <= neighbors; d++) {
+    const item = document.createElement("span");
+    item.textContent = ((current - 1 + d + total) % total) + 1;
+    if (d === 0) item.className = "atual";
+    display.appendChild(item);
+  }
+}
+
+function getRandomInt(n) {
+  const limit = Math.floor(2 ** 32 / n) * n;
+  const buffer = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(buffer);
+  } while (buffer[0] >= limit);
+  return buffer[0] % n;
+}
+
+function spin() {
+  if (!isValid || isSpinning) return;
+  isSpinning = true;
+  button.disabled = input.disabled = true;
+  result.textContent = "";
+
+  const winner = getRandomInt(total);
+  const target = FULL_TURN - ((winner + 0.5) / total) * FULL_TURN;
+  const start = rotation % FULL_TURN;
+  const end = target + FULL_TURN * 6;
+  const duration = 5000;
+  const startTime = performance.now();
+
+  function animateFrame(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 4);
+    rotation = start + (end - start) * eased;
+    draw();
+    if (t < 1) return requestAnimationFrame(animateFrame);
+    isSpinning = false;
+    button.disabled = input.disabled = false;
+    result.textContent = `Número sorteado: ${winner + 1}`;
+  }
+  requestAnimationFrame(animateFrame);
+}
+
+input.addEventListener("input", () => {
+  CleanAllPreviousMessages();
+  const value = Number(input.value);
+  isValid = Number.isInteger(value) && value >= 2 && value <= MAX_NUMBER;
+  total = isValid ? value : 2;
+  rotation = 0;
+  button.disabled = !isValid;
+  result.textContent = "";
+  isValid || input.value === ""
+    ? ""
+    : CreateFieldErrorMessage(
+        `Digite um número inteiro entre 2 e ${MAX_NUMBER}.`,
+      );
+  draw();
+});
+
+button.addEventListener("click", spin);
+window.addEventListener("resize", draw);
+draw();
+
+const CleanAllPreviousMessages = () => {
+  const raffleWarning = document
+    .querySelectorAll(".raffleWarning")
+    .forEach((entries) => entries.remove());
+};
+
+const CreateFieldErrorMessage = (message) => {
+  const element = document.createElement("p");
+  element.innerHTML = message;
+  element.setAttribute("class", "raffleWarning");
+  errorMessage.appendChild(element);
+};
+
+const check = () => {
+  button.addEventListener("click", (e) => {
+    input.value < 2
+      ? CreateFieldErrorMessage("O campo de número não pode estar vazio.")
+      : "";
+  });
+};
+
+check();

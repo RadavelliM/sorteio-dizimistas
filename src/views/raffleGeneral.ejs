@@ -9,38 +9,35 @@
   <script defer src="/assets/JS/frontend/base.js"></script>
   <title>SORTEIO GERAL</title>
 </head>
-<body>
-    <%- include('common/navbar') %>
+<body class="raffle-page">
+  <%- include('common/navbar') %>
 
-  <div class="container">
-
-
-
+  <main class="raffle">
     <h2>SORTEIO GERAL</h2>
-    <h2>Informe o número máximo de participantes para gerar a roleta.</h2>
+    <p class="subtitle">Informe o número máximo de participantes para gerar a roleta.</p>
 
     <div class="input-group">
-      <label for="maxNumber">Total de Participantes (mínimo 2):</label>
-      <input type="number" id="maxNumber" min="2" placeholder="Ex: 50" class="numberForbidden">
-      <button id="btnSpin" disabled>Girar Roleta!</button>
+      <label for="maximo">Total de Participantes (mínimo 2):</label>
+      <input type="number" id="maximo" min="2" max="100000" step="1" inputmode="numeric" placeholder="Ex: 50" class="numberForbidden">
+      <div id="warning" role="alert"></div>
+      <button type="button" id="start" disabled>Girar Roleta!</button>
     </div>
+
+    <div id="visor"></div>
 
     <div class="wheel-container">
       <div class="pointer"></div>
-      <canvas id="wheelCanvas" width="400" height="400"></canvas>
+      <canvas id="roulette"></canvas>
     </div>
 
-    <div id="resultModal" class="result">
-      <span>Número Sorteado:</span>
-      <h1 id="winnerNumber">-</h1>
+    <div class="result">
+      <p id="resultado" aria-live="polite"></p>
     </div>
-  </div>
+  </main>
 
-        <%- include('common/footer') %>
+  <%- include('common/footer') %>
 
-
-<script src="/assets/JS/frontend/raffleGeneral.js"></script>
-<script src="/assets/JS/validators/regex.js"></script>
-
+  <script src="/assets/JS/frontend/raffleGeneral.js"></script>
+  <script src="/assets/JS/validators/regex.js"></script>
 </body>
 </html>

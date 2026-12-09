@@ -1,56 +1,57 @@
-* {
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.raffle,
+.raffle * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body {
-  display: flex;
-  align-items: center;
-}
-
-.container {
+.raffle {
   margin-top: 40px;
-  background: #ffffff;
-  border-radius: 20px;
-  text-align: center;
-  width: 90%;
-  margin-bottom: 40px;
-}
-
-h2 {
-  color: #2c3e50;
-  margin-bottom: 8px;
-  width: 90%;
-  display: grid;
-  place-self: center;
-  margin-top: 20px;
-}
-
-.subtitle {
-  font-size: 0.9rem;
-  color: #7f8c8d;
-  margin-bottom: 20px;
-}
-
-.input-group {
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 25px;
-  text-align: left;
-  width: 90%;
-  display: grid;
-  place-self: center;
+  align-items: center;
+  gap: 16px;
+  width: 95%;
+  border-radius: 20px;
+  padding: 40px 16px;
+  background: #ffffff;
+  text-align: center;
 }
 
-.input-group label {
+.raffle h2 {
+  color: #2c3e50;
+}
+
+.raffle .subtitle {
+  color: #7f8c8d;
+}
+
+.raffle .input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.raffle .input-group label {
   font-weight: 600;
   font-size: 0.9rem;
 }
 
-.input-group input {
+.raffle .input-group input {
+  width: 100%;
   padding: 12px;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
@@ -59,102 +60,109 @@ h2 {
   transition: border-color 0.2s;
 }
 
-.input-group input:focus {
+.raffle .input-group input:focus {
   border-color: #3498db;
 }
 
-button {
+.raffleWarning {
+  background-color: rgb(251, 215, 221);
+  border-radius: 16px;
+  width: 250px;
+  height: 25px;
+  color: #ff1900;
+  font-size: 16px;
+  min-height: 1.2em;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.raffle button {
+  width: 200px;
   padding: 12px;
   background-color: rgb(138, 81, 81);
-  border: 2px solid rgb(80, 44, 44) !important;
-  color: white;
+  border: 2px solid rgb(80, 44, 44);
   border-radius: 8px;
+  color: white;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
   transition: 500ms;
-  width: 200px;
-  display: grid;
-  place-self: center;
-  margin-top: 20px;
-  margin-bottom: 20px;
 }
 
-label {
-  text-align: center;
-  margin-top: 20px;
-}
-
-button:hover:not(:disabled) {
+.raffle button:hover:not(:disabled) {
   transform: translateY(-8px);
-  border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
 }
 
-button:disabled {
+.raffle button:disabled {
   background-color: #bdc3c7;
   cursor: not-allowed;
 }
 
-.wheel-container {
-  position: relative;
-  width: 850px;
-  height: 850px;
-  margin: 0 auto 20px auto;
+.raffle #visor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
 }
 
-.pointer {
+.raffle #visor span {
+  min-width: 44px;
+  padding: 6px 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  color: #666;
+}
+
+.raffle #visor span.atual {
+  min-width: 70px;
+  background: #222;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.raffle .wheel-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+}
+
+.raffle .pointer {
   position: absolute;
-  top: -12px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 0;
-  height: 0;
   border-left: 14px solid transparent;
   border-right: 14px solid transparent;
   border-top: 24px solid black;
-  z-index: 10;
+  z-index: 1;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-#wheelCanvas {
-  width: 90%;
-  height: 90%;
+.raffle #roulette {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 25px;
 }
 
-.result {
-  margin-top: 15px;
+.raffle .result {
+  width: 100%;
+  max-width: 650px;
   padding: 15px;
   background-color: #f8f9fa;
-  border-radius: 8px;
   border: 2px dashed black;
-  width: 90%;
-  display: grid;
-  place-self: center;
-  margin-bottom: 40px;
+  border-radius: 8px;
 }
 
-.result span {
-  font-size: 0.85rem;
-  color: #7f8c8d;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.result h1 {
-  font-size: 2.2rem;
+.raffle #resultado {
+  min-height: 1.4em;
   color: #2c3e50;
-  margin-top: 4px;
-}
-
-@media (max-width: 800px) {
-  .container {
-    max-width: 500px;
-  }
-  .wheel-container {
-    width: 400px;
-    height: 400px;
-  }
+  font-size: 1.8rem;
+  font-weight: bold;
 }
