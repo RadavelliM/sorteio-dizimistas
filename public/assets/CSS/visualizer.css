@@ -49,6 +49,11 @@
   place-self: center;
 }
 
+.transcriptTither {
+  display: grid;
+  place-self: center;
+}
+
 table {
   text-align: center;
   border: none;

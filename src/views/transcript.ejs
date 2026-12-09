@@ -39,46 +39,51 @@
 
                 <% if (dizimistas.length > 0) { %>
 
-                <table border="1" align="center" class="transcript">
-                    <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th>Nome</th>
-                            <th>Sobrenome</th>
-                            <th>Telefone</th>
-                            <th>Bairro</th>
-                            <th>Rua</th>
-                            <th>Número</th>
-                            <th>Categoria</th>
-                            <th>Compareceu?</th>
-                            <th>Data</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
+                <div class="transcriptTither">
 
-                    <tbody>
-                            <% dizimistas.forEach(dizimista => { %>
-                                <tr>
-                                    <td> <%= dizimista.dizimista_id %> </td>
-                                    <td> <%= dizimista.dizimista_nome %> </td>
-                                    <td> <%= dizimista.dizimista_sobrenome %> </td>
-                                    <td> <%= dizimista.dizimista_telefone %> </td>
-                                    <td> <%= dizimista.dizimista_bairro %> </td>
-                                    <td> <%= dizimista.dizimista_rua %> </td>
-                                    <td> <%= dizimista.dizimista_numero_casa %> </td>
-                                    <td> <%= dizimista.dizimista_categoria %> </td>
-                                    <td> <%= dizimista.dizimista_presente %> </td>
-                                    <td> <%= dizimista.dizimista_data %> </td>
-                                    <td>
-                                        <a href="/dizimista-sorteado/editar/<%= dizimista.dizimista_sorteado_id %>">
-                                            <img class="image" src="/assets/IMAGES/edit.svg" alt="">
-                                        </a>
-                                    </td>
-                                </tr>
-                            <% }) %>
-                            
-                        </tbody>
+                    <table border="1" align="center" class="transcript" cellspacing="0" cellpaddding="0">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Sobrenome</th>
+                                <th>Telefone</th>
+                                <th>Bairro</th>
+                                <th>Rua</th>
+                                <th>Número</th>
+                                <th>Categoria</th>
+                                <th>Compareceu?</th>
+                                <th>Data</th>
+                                <th>Opções</th>
+                            </tr>
+                        </thead>
+    
+                        <tbody>
+                                <% dizimistas.forEach(dizimista => { %>
+                                    <tr>
+                                        <td> <%= dizimista.dizimista_id %> </td>
+                                        <td> <%= dizimista.dizimista_nome %> </td>
+                                        <td> <%= dizimista.dizimista_sobrenome %> </td>
+                                        <td> <%= dizimista.dizimista_telefone %> </td>
+                                        <td> <%= dizimista.dizimista_bairro %> </td>
+                                        <td> <%= dizimista.dizimista_rua %> </td>
+                                        <td> <%= dizimista.dizimista_numero_casa %> </td>
+                                        <td> <%= dizimista.dizimista_categoria %> </td>
+                                        <td> <%= dizimista.dizimista_presente %> </td>
+                                        <td> <%= dizimista.dizimista_data %> </td>
+                                        <td>
+                                            <a href="/dizimista-sorteado/editar/<%= dizimista.dizimista_sorteado_id %>">
+                                                <img class="image edit" src="/assets/IMAGES/edit.svg" alt="">
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                                
+                            </tbody>
                     </table>
+                    
+                </div>
+
 
 
                     <% } else { %>
