@@ -1,9 +1,13 @@
-PROJETO SORTEIO DIZIMISTAS
+<div align="center">
 
-Projeto sorteio para dizimistas da comunidade
+    PROJETO SORTEIO
 
-Construido com Node, SQLite, EJS, Express
+    Sistema para sorteio de dizimistas e para participantes da igreja
 
-Arquitetura monolítica com MVC (Model, View, Controller)
+    Construido com Node, SQLite, EJS, Express
 
-Tests automatizados feitos com Jest
+    Arquitetura monolítica com MVC (Model, View, Controller)
+
+    Testes automatizados feitos com Jest
+
+</div>
