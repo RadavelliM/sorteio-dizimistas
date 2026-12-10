@@ -9,6 +9,23 @@ exports.Register = async (req, res) => {
   });
 };
 
+exports.Edit = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const dizimistas = await TitherModel.getByID(id);
+    res.render("updateTither", {
+      dizimistas,
+      messages: {
+        success: req.flash("success"),
+        error: req.flash("error"),
+      },
+    });
+  } catch (e) {
+    console.log(e);
+    res.status(500).send("Erro ao carregar lista.");
+  }
+};
+
 exports.GetId = async (id) => {
   try {
     const dizimistas = await TitherModel.getByID(id);
@@ -29,6 +46,8 @@ exports.CheckCellphone = async (cellphone, id) => {
     res.status(500).send("Erro ao carregar lista.");
   }
 };
+
+// CRUD
 
 exports.Cadastrar = async (req, res) => {
   try {
@@ -68,23 +87,6 @@ exports.GetAll = async (req, res) => {
   try {
     const dizimistas = await TitherModel.buscarTodos();
     return res.render("listAll", {
-      dizimistas,
-      messages: {
-        success: req.flash("success"),
-        error: req.flash("error"),
-      },
-    });
-  } catch (e) {
-    console.log(e);
-    res.status(500).send("Erro ao carregar lista.");
-  }
-};
-
-exports.Edit = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const dizimistas = await TitherModel.getByID(id);
-    res.render("updateTither", {
       dizimistas,
       messages: {
         success: req.flash("success"),
