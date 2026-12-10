@@ -1,8 +1,10 @@
 const removeSelected = document.querySelector(".removeSelected");
 const insertSelected = document.querySelector(".insertSelected");
 const checkbox = document.querySelectorAll(".select");
+const rowsNumber = document.querySelectorAll(".rowsNumber");
 
 let entriesChecked = 0;
+let rowsSelected = [];
 
 const enableDisableAllButtons = () => {
   if (entriesChecked > 0) {
@@ -31,6 +33,7 @@ const selectRow = () => {
         entriesChecked -= 1;
       }
 
+      getAllSelectedRows();
       enableDisableAllButtons();
     }),
   );
@@ -45,20 +48,29 @@ const getAllSelectedRows = () => {
     id.push(idNumber);
   });
 
-  return id;
+  rowsSelected = id;
+  appendRowsNumbersSpans();
+};
+
+const appendRowsNumbersSpans = () => {
+  rowsSelected.length >= 1
+    ? rowsNumber.forEach((entries) => {
+        entries.textContent = ` - ${rowsSelected.length}`;
+      })
+    : rowsNumber.forEach((entries) => {
+        entries.textContent = "";
+      });
 };
 
 const sendDeletions = () => {
   removeSelected.addEventListener("click", (e) => {
-    const id = getAllSelectedRows();
-    window.location.href = `/cadastro-geral/editar/excluirvarios/${id}`;
+    window.location.href = `/cadastro-geral/editar/excluirvarios/${rowsSelected}`;
   });
 };
 
 const sendInsertions = () => {
   insertSelected.addEventListener("click", (e) => {
-    const id = getAllSelectedRows();
-    window.location.href = `/cadastro-mensal/cadastrarvarios/${id}`;
+    window.location.href = `/cadastro-mensal/cadastrarvarios/${rowsSelected}`;
   });
 };
 
