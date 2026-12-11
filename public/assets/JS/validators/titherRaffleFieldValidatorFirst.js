@@ -4,49 +4,51 @@ const formFirst = document.querySelector(".formFirst");
 const submit = document.querySelector(".submit");
 
 class Validator {
-  constructor() {
-    this.category = category.value;
-    this.errors = 0;
-    this.categories = ["Masculino", "Feminino", "Infantil"];
-  }
-
-  Validate() {
-    if (!this.category) {
-      this.CreateFieldErrorMessage(category, "A categoria é obrigatória!");
-    } else if (!this.categories.includes(this.category)) {
-      this.CreateFieldErrorMessage(
-        submit,
-        "A categoria informada não é aceita!",
-      );
+    constructor() {
+        this.category = category.value;
+        this.errors = 0;
+        this.categories = [1, 2, 3];
     }
-  }
 
-  CreateFieldErrorMessage(field, message) {
-    const element = document.createElement("p");
-    element.innerHTML = message;
-    element.setAttribute("class", "ErrorMessageFrontendValidator");
-    field.insertAdjacentElement("afterend", element);
+    Validate() {
+        if (!this.category) {
+            this.CreateFieldErrorMessage(submit, "A categoria é obrigatória!");
+        } else if (!this.categories.includes(Number(this.category))) {
+            this.CreateFieldErrorMessage(
+                submit,
+                "A categoria informada não é aceita!",
+            );
+        }
+    }
 
-    this.errors++;
-  }
+    CreateFieldErrorMessage(field, message) {
+        const element = document.createElement("p");
+        element.innerHTML = message;
+        element.setAttribute("class", "ErrorMessageFrontendValidator");
+        field.insertAdjacentElement("afterend", element);
 
-  CleanAllPreviousErrorMessages() {
-    const element = document.querySelectorAll(".ErrorMessageFrontendValidator");
-    element.forEach((entry) => {
-      entry.remove();
-    });
-  }
+        this.errors++;
+    }
 
-  Submit() {
-    if (this.errors !== 0) return;
-    formFirst.submit();
-  }
+    CleanAllPreviousErrorMessages() {
+        const element = document.querySelectorAll(
+            ".ErrorMessageFrontendValidator",
+        );
+        element.forEach((entry) => {
+            entry.remove();
+        });
+    }
+
+    Submit() {
+        if (this.errors !== 0) return;
+        formFirst.submit();
+    }
 }
 
 submit.addEventListener("click", (e) => {
-  e.preventDefault();
-  const validator = new Validator();
-  validator.CleanAllPreviousErrorMessages();
-  validator.Validate();
-  validator.Submit();
+    e.preventDefault();
+    const validator = new Validator();
+    validator.CleanAllPreviousErrorMessages();
+    validator.Validate();
+    validator.Submit();
 });

@@ -68,8 +68,12 @@
                                         <td> <%= dizimista.dizimista_bairro %> </td>
                                         <td> <%= dizimista.dizimista_rua %> </td>
                                         <td> <%= dizimista.dizimista_numero_casa %> </td>
-                                        <td> <%= dizimista.dizimista_categoria %> </td>
-                                        <td> <%= dizimista.dizimista_presente %> </td>
+                                        <td> <%= dizimista.categoria_nome %> </td>
+                                    <% if (dizimista.dizimista_presente == 1) { %>
+                                        <td>Sim</td>
+                                    <% } else { %>
+                                        <td>Não</td>
+                                    <% } %>
                                         <td> <%= dizimista.dizimista_data %> </td>
                                         <td>
                                             <a href="/dizimista-sorteado/editar/<%= dizimista.dizimista_sorteado_id %>">

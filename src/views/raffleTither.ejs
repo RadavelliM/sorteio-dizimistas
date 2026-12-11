@@ -21,9 +21,9 @@
                     <div class="inputs">
                         <label for="category">Categoria:</label>
                         <select name="category" id="category" required class="category">
-                            <option class="categoryOption" value="Masculino" <%= typeof selectedCategory !== 'undefined' && selectedCategory === 'Masculino' ? 'selected' : '' %>>Masculino</option>
-                            <option class="categoryOption" value="Feminino" <%= typeof selectedCategory !== 'undefined' && selectedCategory === 'Feminino' ? 'selected' : '' %>>Feminino</option>
-                            <option class="categoryOption" value="Infantil" <%= typeof selectedCategory !== 'undefined' && selectedCategory === 'Infantil' ? 'selected' : '' %>>Infantil</option>
+                            <option class="categoryOption" value="1" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '1' ? 'selected' : '' %>>Masculino</option>
+                            <option class="categoryOption" value="2" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '2' ? 'selected' : '' %>>Feminino</option>
+                            <option class="categoryOption" value="3" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '3' ? 'selected' : '' %>>Infantil</option>
                         </select>
     
                         <input type="submit" value="Buscar" class="submit">
@@ -62,8 +62,8 @@
                                 <div class="inputs">
                                     <label for="titherPresent">Dizimista Presente?: <span class="requiredField">*</span> </label>
                                     <select name="titherPresent" id="present" required>
-                                        <option value="Sim">Sim</option>
-                                        <option value="Nao">Não</option>
+                                        <option value="1">Sim</option>
+                                        <option value="0">Não</option>
                                     </select>
 
                                     <input type="number" value="" name="id" id="invisible">
@@ -224,7 +224,7 @@
   button.addEventListener('click', () => {
     button.disabled = true;
     confirmButton.disabled = true;
-    winnerName.textContent = 'Girando...';
+    winnerName.textContent = 'Girando';
 
     const winner = getRandomInt(total);
     const target = FULL_TURN - (winner + 0.5) / total * FULL_TURN;

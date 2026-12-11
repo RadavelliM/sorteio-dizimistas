@@ -79,14 +79,14 @@
                 <div class="inputs">
                     <label for="category">Categoria: <span class="requiredField">*</span> </label>
                     <select name="category" id="category" required class="category">
-                        <option value="Masculino" <%= dizimista.dizimista_categoria === 'Masculino' ? 'selected' : '' %>>Masculino</option>
-                        <option value="Feminino" <%= dizimista.dizimista_categoria === 'Feminino' ? 'selected' : '' %>>Feminino</option>
-                        <option value="Infantil" <%= dizimista.dizimista_categoria === 'Infantil' ? 'selected' : '' %>>Infantil</option>
+                        <option value="1" <%= dizimista.dizimista_categoria == '1' ? 'selected' : '' %>>Masculino</option>
+                        <option value="2" <%= dizimista.dizimista_categoria == '2' ? 'selected' : '' %>>Feminino</option>
+                        <option value="3" <%= dizimista.dizimista_categoria == '3' ? 'selected' : '' %>>Infantil</option>
                     </select>
                 </div>
     
                 <div class="inputs">
-                    <input type="submit" value="Cadastrar" class="submit">
+                    <input type="submit" value="Salvar" class="submit">
                 </div>
 
 

@@ -18,8 +18,8 @@ router.post("/cadastro-geral", RegisterController.Cadastrar);
 router.get("/cadastro-geral/editar", RegisterController.GetAll);
 router.get("/cadastro-geral/editar/excluir/:id", RegisterController.Delete);
 router.get(
-  "/cadastro-geral/editar/excluirvarios/:id",
-  RegisterController.DeleteChain,
+    "/cadastro-geral/editar/excluirvarios/:id",
+    RegisterController.DeleteChain,
 );
 router.get("/cadastro-geral/editar/:id", RegisterController.Edit);
 router.post("/cadastro-geral/editar/:id", RegisterController.Update);
@@ -27,17 +27,17 @@ router.post("/cadastro-geral/editar/:id", RegisterController.Update);
 router.get("/cadastro-mensal", MonthlyTitherRegisterController.MonthlyRegister);
 router.post("/cadastro-mensal", MonthlyTitherRegisterController.Cadastrar);
 router.get(
-  "/cadastro-mensal/cadastrarvarios/:id",
-  MonthlyTitherRegisterController.CadastrarVarios,
+    "/cadastro-mensal/cadastrarvarios/:id",
+    MonthlyTitherRegisterController.CadastrarVarios,
 );
 router.get("/cadastro-mensal/editar", MonthlyTitherRegisterController.GetAll);
 router.get(
-  "/cadastro-mensal/editar/excluir/:id",
-  MonthlyTitherRegisterController.MonthlyDelete,
+    "/cadastro-mensal/editar/excluir/:id",
+    MonthlyTitherRegisterController.MonthlyDelete,
 );
 router.get(
-  "/cadastro-mensal/editar/excluirvarios/:id",
-  MonthlyTitherRegisterController.DeleteChain,
+    "/cadastro-mensal/editar/excluirvarios/:id",
+    MonthlyTitherRegisterController.DeleteChain,
 );
 
 router.get("/sorteio-geral", RaffleGeneral.RaffleGeneral);
