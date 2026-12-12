@@ -11,33 +11,33 @@
 </head>
 <body>
     
-    <div class="visualizer">
+    <div class="Visualizer">
 
         <%- include('common/navbar') %>
 
-        <div class="visualizerArea">
+        <div class="VisualizerArea">
 
-                <div class="visualizerInfos">
+                <div class="VisualizerInfos">
                     <h2>Área para visualizar ou excluir participantes do sorteio desse mês</h2>
                 </div>
 
                 <% if (messages.success && messages.success.length > 0) { %>
-                    <div class="successMessage">
+                    <div class="SuccessMessage">
                         <%= messages.success %>
                     </div>
                 <% } %>
 
                 <% if (messages.error && messages.error.length > 0) { %>
-                    <div class="errorMessage">
+                    <div class="ErrorMessage">
                         <% messages.error.forEach(err => { %>
                             <p style="margin: 0;"><%= err %></p>
                         <% }) %>
                     </div>
                 <% } %>
 
-                <% if (dizimistas.length > 0) { %>
+                <% if (tithers.length > 0) { %>
 
-                <div class="crudTither">
+                <div class="CrudTither">
 
                     <table border="1" align="center" cellspacing="0" cellpadding="o">
                         <thead>
@@ -56,20 +56,20 @@
                         </thead>
     
                         <tbody>
-                                <% dizimistas.forEach(dizimista => { %>
+                                <% tithers.forEach(tither => { %>
                                     <tr>
-                                        <td> <input class="select" type="checkbox" name="" id=""> </td>
-                                        <td> <%= dizimista.dizimista_id %> </td>
-                                        <td> <%= dizimista.dizimista_nome %> </td>
-                                        <td> <%= dizimista.dizimista_sobrenome %> </td>
-                                        <td> <%= dizimista.dizimista_bairro %> </td>
-                                        <td> <%= dizimista.dizimista_rua %> </td>
-                                        <td> <%= dizimista.dizimista_numero_casa %> </td>
-                                        <td> <%= dizimista.dizimista_telefone %> </td>
-                                        <td> <%= dizimista.categoria_nome %> </td>
+                                        <td> <input class="Select" type="checkbox" name="" id=""> </td>
+                                        <td> <%= tither.dizimista_id %> </td>
+                                        <td> <%= tither.dizimista_nome %> </td>
+                                        <td> <%= tither.dizimista_sobrenome %> </td>
+                                        <td> <%= tither.dizimista_bairro %> </td>
+                                        <td> <%= tither.dizimista_rua %> </td>
+                                        <td> <%= tither.dizimista_numero_casa %> </td>
+                                        <td> <%= tither.dizimista_telefone %> </td>
+                                        <td> <%= tither.categoria_nome %> </td>
                                         <td>
-                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
-                                                <img data-id="<%= dizimista.dizimista_id %>" class="image remove" src="/assets/IMAGES/delete.svg" alt="">
+                                            <a class="Delete" data-id="<%= tither.dizimista_id %>" href="#">
+                                                <img data-id="<%= tither.dizimista_id %>" class="Image Remove" src="/assets/IMAGES/delete.svg" alt="">
                                             </a>
                                         </td>
                                     </tr>
@@ -78,8 +78,8 @@
                             </tbody>
                     </table>
                             
-                    <div class="titherOptions">
-                        <button class="removeSelected" disabled>Excluir Selecionados <span class="rowsNumber"></span></button>
+                    <div class="TitherOptions">
+                        <button class="RemoveSelected" disabled>Excluir Selecionados <span class="RowsNumber"></span></button>
                     </div>
                     
                 </div>
@@ -87,10 +87,10 @@
 
                     <% } else { %>
 
-                        <div class="listAllRegisterWarning">
+                        <div class="ListAllRegisterWarning">
                             <h1>Nenhum participante cadastrado até o momento</h1>
     
-                            <h2 class="registerNewTitherAdvice">Para cadastrar participantes do sorteio, clique no botão abaixo:</h2>
+                            <h2 class="RegisterNewTitherAdvice">Para cadastrar participantes do sorteio, clique no botão abaixo:</h2>
                             <a href="/cadastro-mensal">Cadastrar Participantes</a>
                         </div>
 

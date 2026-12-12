@@ -1,3 +1,3 @@
-exports.RaffleGeneral = (req, res) => {
+exports.raffleGeneral = (req, res) => {
   res.render("raffleGeneral");
 };

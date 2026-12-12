@@ -10,36 +10,36 @@
     <script defer src="/assets/JS/frontend/base.js"></script>
 </head>
 <body>
-    <div class="cadastro">
+    <div class="Registration">
 
         <%- include('common/navbar') %>
 
-        <div class="monthlyRegister">
+        <div class="MonthlyRegister">
 
-            <div class="monthlyRegisterInfos">
+            <div class="MonthlyRegisterInfos">
                 <h1>REGISTRO MENSAL</h1>
                 <h2>Coloque no campo abaixo apenas o número do dizimista que participará do sorteio desse mês</h2>
             </div>
 
-            <form action="/cadastro-mensal" class="formSubmit" method="post"> 
-                <div class="inputs">
-                    <label for="tither">Código do dizimista (ID único): <span class="requiredField">*</span> </label>
-                    <input type="number" min="0" value="" placeholder="Ex: 16547" name="titherId" id="titherNumber" class="code numberForbidden" required>
+            <form action="/cadastro-mensal" class="FormSubmit" method="post">
+                <div class="Inputs">
+                    <label for="Tither">Código do dizimista (ID único): <span class="RequiredField">*</span> </label>
+                    <input type="number" min="0" value="" placeholder="Ex: 16547" name="titherId" id="TitherNumber" class="Code NumberForbidden" required>
                 </div>
-                <div class="inputs">
-                    <input class="submit" type="submit" value="Cadastrar">
+                <div class="Inputs">
+                    <input class="Submit" type="submit" value="Cadastrar">
                 </div>
             </form>
         </div>
 
         <% if (messages.success && messages.success.length > 0) { %>
-            <div class="successMessage">
+            <div class="SuccessMessage">
                 <%= messages.success %>
             </div>
         <% } %>
 
         <% if (messages.error && messages.error.length > 0) { %>
-            <div class="errorMessage">
+            <div class="ErrorMessage">
                 <% messages.error.forEach(err => { %>
                     <p style="margin: 0;"><%= err %></p>
                 <% }) %>
@@ -49,7 +49,7 @@
         <div class="VisualizeMonthlyPrizeDrawTithers">
             <h2>Para visualizar os dizimistas que participarão do sorteio esse mês, clique no botão abaixo</h2>
 
-            <a class="visualize" href="/cadastro-mensal/editar">Visualizar Participantes</a>
+            <a class="Visualize" href="/cadastro-mensal/editar">Visualizar Participantes</a>
         </div>
 
     </div>

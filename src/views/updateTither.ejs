@@ -14,17 +14,17 @@
     <%- include('common/navbar') %>
 
     
-    <div class="updateTither">
+    <div class="UpdateTither">
 
-        <div class="updateInfos">
+        <div class="UpdateInfos">
             <h1>Área para atualizar informações de cadastro de dizimista</h1>
 
-            <% if (dizimistas.length > 0) { %>
+            <% if (tithers.length > 0) { %>
                 <h2>Para alterar alguma informação, basta corrigir alterando um ou mais campos abaixo:</h2>
             <% } %>
 
             <% if (messages.error && messages.error.length > 0) { %>
-                <div class="errorMessage">
+                <div class="ErrorMessage">
                     <% messages.error.forEach(err => { %>
                         <p style="margin: 0;"><%= err %></p>
                     <% }) %>
@@ -33,60 +33,60 @@
 
         </div>
 
-        <div class="form">
+        <div class="Form">
             
-            <% if (dizimistas.length > 0) { %>
+            <% if (tithers.length > 0) { %>
 
-            <form action="" class="formSubmit" method="post">
+            <form action="" class="FormSubmit" method="post">
 
-                <% dizimistas.forEach(dizimista => { %>
+                <% tithers.forEach(tither => { %>
 
-                <div class="inputs">
-                    <label for="name">Código: <span class="requiredField">*</span> </label>
-                    <input type="number" min="0" name="code" placeholder="Ex: 16547" value="<%= dizimista.dizimista_id %>" required class="code numberForbidden">
-                </div>
-
-                <div class="inputs">
-                    <label for="name">Nome: <span class="requiredField">*</span> </label>
-                    <input type="text" name="name" placeholder="Ex: José" value="<%= dizimista.dizimista_nome %>" required class="name">
-                </div>
-    
-                <div class="inputs">
-                    <label for="name">Sobrenome: <span class="requiredField">*</span> </label>
-                    <input type="text" name="surname" placeholder="Ex: José" value="<%= dizimista.dizimista_sobrenome %>" required class="surname">
-                </div>
-    
-                <div class="inputs">
-                    <label for="neighborhood">Bairro: <span class="requiredField">*</span> </label>
-                    <input type="text" name="neighborhood" placeholder="Ex: Aventureiro" value="<%= dizimista.dizimista_bairro %>" required class="neighborhood">
-                </div>
-    
-                <div class="inputs">
-                    <label for="street">Rua: <span class="requiredField">*</span> </label>
-                    <input type="text" name="street" placeholder="Ex: Adolfo Morbis" value="<%= dizimista.dizimista_rua %>" required class="street">
-                </div>
-    
-                <div class="inputs">
-                    <label for="number">Número: <span class="requiredField">*</span> </label>
-                    <input type="number" min="0" name="housenumber" placeholder="Ex: 1111" value="<%= dizimista.dizimista_numero_casa %>" required class="housenumber numberForbidden">
-                </div>
-    
-                <div class="inputs">
-                    <label for="number">Telefone: <span class="requiredField">*</span> </label>
-                    <input type="text" name="phone" placeholder="Ex: (88) 9 8888-8888" value="<%= dizimista.dizimista_telefone %>" class="phone">
+                <div class="Inputs">
+                    <label for="Name">Código: <span class="RequiredField">*</span> </label>
+                    <input type="number" min="0" name="code" placeholder="Ex: 16547" value="<%= tither.dizimista_id %>" required class="Code NumberForbidden">
                 </div>
 
-                <div class="inputs">
-                    <label for="category">Categoria: <span class="requiredField">*</span> </label>
-                    <select name="category" id="category" required class="category">
-                        <option value="1" <%= dizimista.dizimista_categoria == '1' ? 'selected' : '' %>>Masculino</option>
-                        <option value="2" <%= dizimista.dizimista_categoria == '2' ? 'selected' : '' %>>Feminino</option>
-                        <option value="3" <%= dizimista.dizimista_categoria == '3' ? 'selected' : '' %>>Infantil</option>
+                <div class="Inputs">
+                    <label for="Name">Nome: <span class="RequiredField">*</span> </label>
+                    <input type="text" name="name" placeholder="Ex: José" value="<%= tither.dizimista_nome %>" required class="Name">
+                </div>
+    
+                <div class="Inputs">
+                    <label for="Name">Sobrenome: <span class="RequiredField">*</span> </label>
+                    <input type="text" name="surname" placeholder="Ex: José" value="<%= tither.dizimista_sobrenome %>" required class="Surname">
+                </div>
+    
+                <div class="Inputs">
+                    <label for="Neighborhood">Bairro: <span class="RequiredField">*</span> </label>
+                    <input type="text" name="neighborhood" placeholder="Ex: Aventureiro" value="<%= tither.dizimista_bairro %>" required class="Neighborhood">
+                </div>
+    
+                <div class="Inputs">
+                    <label for="Street">Rua: <span class="RequiredField">*</span> </label>
+                    <input type="text" name="street" placeholder="Ex: Adolfo Morbis" value="<%= tither.dizimista_rua %>" required class="Street">
+                </div>
+    
+                <div class="Inputs">
+                    <label for="Number">Número: <span class="RequiredField">*</span> </label>
+                    <input type="number" min="0" name="housenumber" placeholder="Ex: 1111" value="<%= tither.dizimista_numero_casa %>" required class="HouseNumber NumberForbidden">
+                </div>
+    
+                <div class="Inputs">
+                    <label for="Number">Telefone: <span class="RequiredField">*</span> </label>
+                    <input type="text" name="phone" placeholder="Ex: (88) 9 8888-8888" value="<%= tither.dizimista_telefone %>" class="Phone">
+                </div>
+
+                <div class="Inputs">
+                    <label for="Category">Categoria: <span class="RequiredField">*</span> </label>
+                    <select name="category" id="Category" required class="Category">
+                        <option value="1" <%= tither.dizimista_categoria == '1' ? 'selected' : '' %>>Masculino</option>
+                        <option value="2" <%= tither.dizimista_categoria == '2' ? 'selected' : '' %>>Feminino</option>
+                        <option value="3" <%= tither.dizimista_categoria == '3' ? 'selected' : '' %>>Infantil</option>
                     </select>
                 </div>
     
-                <div class="inputs">
-                    <input type="submit" value="Salvar" class="submit">
+                <div class="Inputs">
+                    <input type="submit" value="Salvar" class="Submit">
                 </div>
 
 
@@ -101,7 +101,7 @@
                     <div class="ListTitherRequiredWarning">
                         <h1>Nenhum dizimista informado</h1>
 
-                        <h2 class="registerNewTitherAdvice">
+                        <h2 class="RegisterNewTitherAdvice">
                             Nenhum dizimista foi encontrado. 
                             Verifique o ID correto ou clique no botão abaixo para cadastrar um dizimista:
                         </h2>

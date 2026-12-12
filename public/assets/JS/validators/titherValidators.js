@@ -1,19 +1,19 @@
-const code = document.querySelector(".code");
-const nome = document.querySelector(".name");
-const surname = document.querySelector(".surname");
-const neighborhood = document.querySelector(".neighborhood");
-const street = document.querySelector(".street");
-const housenumber = document.querySelector(".housenumber");
-const phone = document.querySelector(".phone");
-const category = document.querySelector(".category");
+const code = document.querySelector(".Code");
+const nameField = document.querySelector(".Name");
+const surname = document.querySelector(".Surname");
+const neighborhood = document.querySelector(".Neighborhood");
+const street = document.querySelector(".Street");
+const housenumber = document.querySelector(".HouseNumber");
+const phone = document.querySelector(".Phone");
+const category = document.querySelector(".Category");
 
-const formSubmit = document.querySelector(".formSubmit");
-const submit = document.querySelector(".submit");
+const formSubmit = document.querySelector(".FormSubmit");
+const submit = document.querySelector(".Submit");
 
 class Validator {
     constructor() {
         this.code = code.value;
-        this.name = nome.value;
+        this.name = nameField.value;
         this.surname = surname.value;
         this.neighborhood = neighborhood.value;
         this.street = street.value;
@@ -27,32 +27,32 @@ class Validator {
         this.regexPhone = /^\(\d{2}\) 9 \d{4}-\d{4}$/;
     }
 
-    Validate() {
+    validate() {
         if (!this.code) {
-            this.CreateFieldErrorMessage(code, "O código é obrigatório!");
+            this.createFieldErrorMessage(code, "O código é obrigatório!");
         } else if (!this.regexNumber.test(this.code) || Number(this.code) < 1) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 code,
                 "O código deve ser um número inteiro maior que zero!",
             );
         } else if (this.code > 100000)
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 code,
                 "O código não deve ser maior que 100.000",
             );
 
-        if (!this.name) this.CreateFieldErrorMessage(nome, "Nome Inválido!");
+        if (!this.name) this.createFieldErrorMessage(nameField, "Nome Inválido!");
 
         if (!this.surname)
-            this.CreateFieldErrorMessage(surname, "Sobrenome Inválido!");
+            this.createFieldErrorMessage(surname, "Sobrenome Inválido!");
 
         if (!this.neighborhood)
-            this.CreateFieldErrorMessage(neighborhood, "Bairro Inválido!");
+            this.createFieldErrorMessage(neighborhood, "Bairro Inválido!");
 
-        if (!this.street) this.CreateFieldErrorMessage(street, "Rua Inválida!");
+        if (!this.street) this.createFieldErrorMessage(street, "Rua Inválida!");
 
         if (!this.housenumber) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 housenumber,
                 "O número é obrigatório!",
             );
@@ -60,35 +60,35 @@ class Validator {
             !this.regexNumber.test(this.housenumber) ||
             Number(this.housenumber) < 1
         ) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 housenumber,
                 "O número da casa deve ser um número inteiro maior que zero!",
             );
         }
 
         if (!this.phone) {
-            this.CreateFieldErrorMessage(phone, "O telefone é obrigatório!");
+            this.createFieldErrorMessage(phone, "O telefone é obrigatório!");
         } else if (!this.regexPhone.test(this.phone)) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 phone,
                 "Telefone inválido! Use o formato (11) 9 1234-5678.",
             );
         }
 
         if (!this.category) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 category,
                 "A categoria é obrigatória!",
             );
         } else if (!this.categories.includes(Number(this.category))) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 category,
                 "A categoria informada não é aceita!",
             );
         }
     }
 
-    CreateFieldErrorMessage(field, message) {
+    createFieldErrorMessage(field, message) {
         const element = document.createElement("p");
         element.innerHTML = message;
         element.setAttribute("class", "ErrorMessageFrontendValidator");
@@ -97,7 +97,7 @@ class Validator {
         this.errors++;
     }
 
-    CleanAllPreviousErrorMessages() {
+    clearPreviousErrorMessages() {
         const element = document.querySelectorAll(
             ".ErrorMessageFrontendValidator",
         );
@@ -106,21 +106,21 @@ class Validator {
         });
     }
 
-    CleanAllPreviousBackendMessages() {
+    clearPreviousBackendMessages() {
         const successMessage = document
-            .querySelectorAll(".successMessage")
+            .querySelectorAll(".SuccessMessage")
             .forEach((entries) => {
                 entries.remove();
             });
 
         const errorMessages = document
-            .querySelectorAll(".errorMessage")
+            .querySelectorAll(".ErrorMessage")
             .forEach((entries) => {
                 entries.remove();
             });
     }
 
-    Submit() {
+    submit() {
         if (this.errors !== 0) return;
         formSubmit.submit();
     }
@@ -129,8 +129,8 @@ class Validator {
 submit.addEventListener("click", (e) => {
     e.preventDefault();
     const validator = new Validator();
-    validator.CleanAllPreviousErrorMessages();
-    validator.CleanAllPreviousBackendMessages();
-    validator.Validate();
-    validator.Submit();
+    validator.clearPreviousErrorMessages();
+    validator.clearPreviousBackendMessages();
+    validator.validate();
+    validator.submit();
 });

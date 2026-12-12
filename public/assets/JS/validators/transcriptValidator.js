@@ -1,7 +1,7 @@
-const present = document.querySelector("#present");
+const present = document.querySelector("#Present");
 
-const formSubmit = document.querySelector(".formSubmit");
-const submit = document.querySelector(".submit");
+const formSubmit = document.querySelector(".FormSubmit");
+const submit = document.querySelector(".Submit");
 
 class Validator {
     constructor() {
@@ -11,18 +11,18 @@ class Validator {
         this.categories = [0, 1];
     }
 
-    Validate() {
+    validate() {
         if (!this.present) {
-            this.CreateFieldErrorMessage(submit, "A presença é obrigatória!");
+            this.createFieldErrorMessage(submit, "A presença é obrigatória!");
         } else if (!this.categories.includes(Number(this.present))) {
-            this.CreateFieldErrorMessage(
+            this.createFieldErrorMessage(
                 submit,
                 "A presença informada não é aceita!",
             );
         }
     }
 
-    CreateFieldErrorMessage(field, message) {
+    createFieldErrorMessage(field, message) {
         const element = document.createElement("p");
         element.innerHTML = message;
         element.setAttribute("class", "ErrorMessageFrontendValidator");
@@ -31,7 +31,7 @@ class Validator {
         this.errors++;
     }
 
-    CleanAllPreviousErrorMessages() {
+    clearPreviousErrorMessages() {
         const element = document.querySelectorAll(
             ".ErrorMessageFrontendValidator",
         );
@@ -40,7 +40,7 @@ class Validator {
         });
     }
 
-    Submit() {
+    submit() {
         if (this.errors !== 0) return;
         formSubmit.submit();
     }
@@ -49,7 +49,7 @@ class Validator {
 submit.addEventListener("click", (e) => {
     e.preventDefault();
     const validator = new Validator();
-    validator.CleanAllPreviousErrorMessages();
-    validator.Validate();
-    validator.Submit();
+    validator.clearPreviousErrorMessages();
+    validator.validate();
+    validator.submit();
 });

@@ -6,7 +6,7 @@ class MonthlyTither {
         this.errors = [];
     }
 
-    valida() {
+    validate() {
         const regex = /^\d+$/;
 
         if (!this.body.titherId || isNaN(this.body.titherId)) {
@@ -20,24 +20,24 @@ class MonthlyTither {
         }
     }
 
-    validaArray() {
+    validateMany() {
         const regex = /^\d+$/;
 
-        for (const number of this.body) {
-            if (!number || isNaN(number)) {
+        for (const titherId of this.body) {
+            if (!titherId || isNaN(titherId)) {
                 this.errors.push(
-                    `O código deve ser um valor numérico válido. - ${number}`,
+                    `O código deve ser um valor numérico válido. - ${titherId}`,
                 );
             }
-            if (!String(number).match(regex) || number < 1) {
+            if (!String(titherId).match(regex) || titherId < 1) {
                 this.errors.push(
-                    `Esse formato de número de código é inválido - ${number}`,
+                    `Esse formato de número de código é inválido - ${titherId}`,
                 );
             }
         }
     }
 
-    static async Consultar(id) {
+    static async findById(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -50,7 +50,7 @@ class MonthlyTither {
         }
     }
 
-    static async ConsultarMes(id) {
+    static async findMonthlyById(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -63,8 +63,8 @@ class MonthlyTither {
         }
     }
 
-    async Cadastrar() {
-        this.valida();
+    async register() {
+        this.validate();
         if (this.errors.length > 0) return;
         try {
             const db = await openDb();
@@ -78,24 +78,24 @@ class MonthlyTither {
         }
     }
 
-    async CadastrarVarios() {
-        this.validaArray();
+    async registerMany() {
+        this.validateMany();
         if (this.errors.length > 0) return;
 
-        const TAMANHO_LOTE = 500;
+        const batchSize = 500;
         let db;
 
         try {
             db = await openDb();
             await db.run("BEGIN");
 
-            for (let i = 0; i < this.body.length; i += TAMANHO_LOTE) {
-                const lote = this.body.slice(i, i + TAMANHO_LOTE);
-                const placeholders = lote.map(() => "(?)").join(",");
+            for (let i = 0; i < this.body.length; i += batchSize) {
+                const batch = this.body.slice(i, i + batchSize);
+                const placeholders = batch.map(() => "(?)").join(",");
 
                 await db.run(
                     `INSERT INTO DIZIMISTAS_MENSAIS (dizimista_do_mes_id) VALUES ${placeholders}`,
-                    lote,
+                    batch,
                 );
             }
 
@@ -112,7 +112,7 @@ class MonthlyTither {
         }
     }
 
-    static async GetAll() {
+    static async getAll() {
         try {
             const db = await openDb();
             return await db.all(
@@ -131,7 +131,7 @@ class MonthlyTither {
         }
     }
 
-    static async GetId(id) {
+    static async getById(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -146,7 +146,7 @@ class MonthlyTither {
         }
     }
 
-    static async Delete(id) {
+    static async delete(id) {
         try {
             const db = await openDb();
             await db.run(
@@ -162,15 +162,15 @@ class MonthlyTither {
         }
     }
 
-    static async DeleteChain(id) {
+    static async deleteMany(ids) {
         try {
             const db = await openDb();
 
-            const placeholders = id.map(() => "?").join(",");
+            const placeholders = ids.map(() => "?").join(",");
 
             await db.run(
                 `DELETE FROM DIZIMISTAS_MENSAIS WHERE dizimista_do_mes_id IN (${placeholders})`,
-                id,
+                ids,
             );
             return true;
         } catch (e) {

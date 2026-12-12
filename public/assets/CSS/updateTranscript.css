@@ -1,23 +1,23 @@
-.showInfos,
-.updateInfos {
+.ShowInfos,
+.UpdateInfos {
   text-align: center;
   margin-bottom: 40px;
 }
 
-.updateInfos {
+.UpdateInfos {
   margin-top: 40px;
 }
 
-.showInfos h2 {
+.ShowInfos h2 {
   margin-bottom: 20px;
 }
 
-.inputs {
+.Inputs {
   display: grid;
   place-self: center;
 }
 
-.inputs input {
+.Inputs input {
   display: block;
   margin-bottom: 25px;
   width: 250px;
@@ -42,7 +42,7 @@ label {
   text-align: center;
 }
 
-.submit {
+.Submit {
   display: grid;
   place-self: center;
   width: 150px !important;
@@ -54,20 +54,20 @@ label {
   font-size: 20px;
 }
 
-.submit:hover {
+.Submit:hover {
   transform: translateY(-8px);
   border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
 }
 
-.separator {
+.Separator {
   width: 100%;
   height: 2px;
   background-color: black;
   margin-bottom: 25px;
 }
 
-#invisible {
+#Invisible {
   display: none;
 }
 

@@ -1,53 +1,53 @@
 const express = require("express");
 const router = express.Router();
 
-const HomeController = require("./src/controller/HomeController");
-const RegisterController = require("./src/controller/RegisterController");
-const MonthlyTitherRegisterController = require("./src/controller/MonthlyTitherRegisterController");
-const RaffleGeneral = require("./src/controller/RaffleGeneralRoulleteController");
-const RaffleTither = require("./src/controller/RaffleTitherRoulleteController");
-const TranscriptController = require("./src/controller/TranscriptController");
-const NotFound = require("./src/controller/404NotFoundController");
+const homeController = require("./src/controller/HomeController");
+const registerController = require("./src/controller/RegisterController");
+const monthlyTitherRegisterController = require("./src/controller/MonthlyTitherRegisterController");
+const raffleGeneralController = require("./src/controller/RaffleGeneralRoulleteController");
+const raffleTitherController = require("./src/controller/RaffleTitherRoulleteController");
+const transcriptController = require("./src/controller/TranscriptController");
+const notFoundController = require("./src/controller/404NotFoundController");
 
-router.get("/", HomeController.Home);
+router.get("/", homeController.home);
 
-router.get("/pagina-indisponivel", NotFound.NotFound);
+router.get("/pagina-indisponivel", notFoundController.notFound);
 
-router.get("/cadastro-geral", RegisterController.Register);
-router.post("/cadastro-geral", RegisterController.Cadastrar);
-router.get("/cadastro-geral/editar", RegisterController.GetAll);
-router.get("/cadastro-geral/editar/excluir/:id", RegisterController.Delete);
+router.get("/cadastro-geral", registerController.register);
+router.post("/cadastro-geral", registerController.create);
+router.get("/cadastro-geral/editar", registerController.getAll);
+router.get("/cadastro-geral/editar/excluir/:id", registerController.delete);
 router.get(
     "/cadastro-geral/editar/excluirvarios/:id",
-    RegisterController.DeleteChain,
+    registerController.deleteMany,
 );
-router.get("/cadastro-geral/editar/infos", RegisterController.Edit);
-router.post("/cadastro-geral/editar/infos", RegisterController.Update);
+router.get("/cadastro-geral/editar/infos", registerController.edit);
+router.post("/cadastro-geral/editar/infos", registerController.update);
 
-router.get("/cadastro-mensal", MonthlyTitherRegisterController.MonthlyRegister);
-router.post("/cadastro-mensal", MonthlyTitherRegisterController.Cadastrar);
+router.get("/cadastro-mensal", monthlyTitherRegisterController.monthlyRegister);
+router.post("/cadastro-mensal", monthlyTitherRegisterController.register);
 router.get(
     "/cadastro-mensal/cadastrarvarios/:id",
-    MonthlyTitherRegisterController.CadastrarVarios,
+    monthlyTitherRegisterController.registerMany,
 );
-router.get("/cadastro-mensal/editar", MonthlyTitherRegisterController.GetAll);
+router.get("/cadastro-mensal/editar", monthlyTitherRegisterController.getAll);
 router.get(
     "/cadastro-mensal/editar/excluir/:id",
-    MonthlyTitherRegisterController.MonthlyDelete,
+    monthlyTitherRegisterController.delete,
 );
 router.get(
     "/cadastro-mensal/editar/excluirvarios/:id",
-    MonthlyTitherRegisterController.DeleteChain,
+    monthlyTitherRegisterController.deleteMany,
 );
 
-router.get("/sorteio-geral", RaffleGeneral.RaffleGeneral);
+router.get("/sorteio-geral", raffleGeneralController.raffleGeneral);
 
-router.get("/sorteio-dizimista", RaffleTither.RaffleTither);
-router.post("/sorteio-dizimista", RaffleTither.GetTithers);
+router.get("/sorteio-dizimista", raffleTitherController.raffleTither);
+router.post("/sorteio-dizimista", raffleTitherController.getTithers);
 
-router.get("/dizimistas-sorteados/", TranscriptController.Transcript);
-router.post("/dizimistas-sorteados/", TranscriptController.Register);
-router.get("/dizimista-sorteado/editar/:id", TranscriptController.Edit);
-router.post("/dizimista-sorteado/editar/:id", TranscriptController.Update);
+router.get("/dizimistas-sorteados/", transcriptController.getAll);
+router.post("/dizimistas-sorteados/", transcriptController.register);
+router.get("/dizimista-sorteado/editar/:id", transcriptController.edit);
+router.post("/dizimista-sorteado/editar/:id", transcriptController.update);
 
 module.exports = router;

@@ -1,9 +1,9 @@
-.monthlyRegister {
+.MonthlyRegister {
   display: grid;
   place-self: center;
 }
 
-.inputs {
+.Inputs {
   display: grid;
   place-self: center;
 }
@@ -16,7 +16,7 @@ input {
   border-radius: 5px;
 }
 
-.monthlyRegisterInfos {
+.MonthlyRegisterInfos {
   margin-top: 80px;
   margin-bottom: 80px;
   text-align: center;
@@ -25,11 +25,11 @@ input {
   place-self: center;
 }
 
-.monthlyRegister h1 {
+.MonthlyRegister h1 {
   margin-bottom: 40px;
 }
 
-#titherNumber {
+#TitherNumber {
   display: block;
   margin-bottom: 40px;
   width: 250px;
@@ -37,15 +37,15 @@ input {
   border: 1px solid rgb(80, 44, 44) !important;
 }
 
-#titherNumber::placeholder {
+#TitherNumber::placeholder {
   padding: 10px;
 }
 
-#titherNumber:focus {
+#TitherNumber:focus {
   border: 2px solid rgb(42, 24, 24) !important;
 }
 
-.submit {
+.Submit {
   display: grid;
   place-self: center;
   width: 150px !important;
@@ -57,7 +57,7 @@ input {
   font-size: 20px;
 }
 
-.submit:hover {
+.Submit:hover {
   transform: translateY(-8px);
   border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
@@ -89,7 +89,7 @@ input {
   background-color: rgb(90, 44, 44);
 }
 
-.successMessage {
+.SuccessMessage {
   background-color: #d4edda;
   color: #155724;
   padding: 10px;
@@ -101,7 +101,7 @@ input {
   place-self: center;
 }
 
-.errorMessage {
+.ErrorMessage {
   background-color: #f8d7da;
   color: #721c24;
   padding: 10px;

@@ -13,81 +13,81 @@
     
     <%- include('common/navbar') %>
     
-    <div class="registerTither">
+    <div class="RegisterTither">
 
 
-        <div class="register">
+        <div class="Register">
 
-            <div class="form">
+            <div class="Form">
 
-                <div class="formInfos">
+                <div class="FormInfos">
                     <h1>CADASTRO</h1>
                     <h2>Preencha os campos abaixo corretamente e clique em "<span>Cadastrar</span>"</h2>
                 </div>
 
                 <% if (messages.success && messages.success.length > 0) { %>
-                    <div class="successMessage">
+                    <div class="SuccessMessage">
                         <%= messages.success %>
                     </div>
                 <% } %>
 
                 <% if (messages.error && messages.error.length > 0) { %>
-                    <div class="errorMessage">
+                    <div class="ErrorMessage">
                         <% messages.error.forEach(err => { %>
                             <p style="margin: 0;"><%= err %></p>
                         <% }) %>
                     </div>
                 <% } %>
 
-                <form action="" class="formSubmit" method="post">
+                <form action="" class="FormSubmit" method="post">
 
 
-                    <div class="inputs">
-                        <label for="name">Código:  <span class="requiredField">*</span></label>
-                        <input type="number" min="0" name="code" placeholder="Ex: 16547" value="" required class="code numberForbidden">
+                    <div class="Inputs">
+                        <label for="Name">Código:  <span class="RequiredField">*</span></label>
+                        <input type="number" min="0" name="code" placeholder="Ex: 16547" value="" required class="Code NumberForbidden">
                     </div>
 
-                    <div class="inputs">
-                        <label for="name">Nome: <span class="requiredField">*</span></label>
-                        <input type="text" name="name" placeholder="Ex: José" value="" required class="name">
+                    <div class="Inputs">
+                        <label for="Name">Nome: <span class="RequiredField">*</span></label>
+                        <input type="text" name="name" placeholder="Ex: José" value="" required class="Name">
                     </div>
 
-                    <div class="inputs">
-                        <label for="name">Sobrenome: <span class="requiredField">*</span></label>
-                        <input type="text" name="surname" placeholder="Ex: José" value="" required class="surname">
+                    <div class="Inputs">
+                        <label for="Name">Sobrenome: <span class="RequiredField">*</span></label>
+                        <input type="text" name="surname" placeholder="Ex: José" value="" required class="Surname">
                     </div>
 
-                    <div class="inputs">
-                        <label for="neighborhood">Bairro: <span class="requiredField">*</span></label>
-                        <input type="text" name="neighborhood" placeholder="Ex: Aventureiro" required class="neighborhood">
+                    <div class="Inputs">
+                        <label for="Neighborhood">Bairro: <span class="RequiredField">*</span></label>
+                        <input type="text" name="neighborhood" placeholder="Ex: Aventureiro" required class="Neighborhood">
                     </div>
 
-                    <div class="inputs">
-                        <label for="street">Rua: <span class="requiredField">*</span></label>
-                        <input type="text" name="street" placeholder="Ex: Adolfo Morbis" value="" required class="street">
+                    <div class="Inputs">
+                        <label for="Street">Rua: <span class="RequiredField">*</span></label>
+                        <input type="text" name="street" placeholder="Ex: Adolfo Morbis" value="" required class="Street">
                     </div>
 
-                    <div class="inputs">
-                        <label for="number">Número: <span class="requiredField">*</span></label>
-                        <input type="number" min="0" name="housenumber" placeholder="Ex: 1111" value="" required class="housenumber numberForbidden">
+                    <div class="Inputs">
+                        <label for="Number">Número: <span class="RequiredField">*</span></label>
+                        <input type="number" min="0" name="housenumber" placeholder="Ex: 1111" value="" required class="HouseNumber NumberForbidden">
                     </div>
 
-                    <div class="inputs">
-                        <label for="number">Telefone (inclua DDD): <span class="requiredField">*</span></label>
-                        <input type="text" name="phone" placeholder="Ex: (88) 9 8888-8888" required class="phone">
+                    <div class="Inputs">
+                        <label for="Number">Telefone (inclua DDD): <span class="RequiredField">*</span></label>
+                        <input type="text" name="phone" placeholder="Ex: (88) 9 8888-8888" required class="Phone">
                     </div>
 
-                    <div class="inputs">
-                        <label for="category">Categoria: <span class="requiredField">*</span></label>
-                        <select name="category" id="category" required class="category">
-                            <option class="categoryOption" value="1">Masculino</option>
-                            <option class="categoryOption" value="2">Feminino</option>
-                            <option class="categoryOption" value="3">Infantil</option>
+                    <div class="Inputs">
+                        <label for="Category">Categoria: <span class="RequiredField">*</span></label>
+                        <select name="category" id="Category" required class="Category">
+                            <option class="CategoryOption" value="1">Masculino</option>
+                            <option class="CategoryOption" value="2">Feminino</option>
+                            <option class="CategoryOption" value="3">Infantil</option>
                         </select>
                     </div>
 
-                    <div class="inputs">
-                        <input type="submit" value="Cadastrar" class="submit">
+                    <div class="Inputs">
+                        <input type="submit" value="Cadastrar" class="Submit">
 
                     </div>
 
@@ -97,9 +97,9 @@
 
         </div>
 
-        <div class="visualizer">
+        <div class="Visualizer">
 
-            <div class="visualizerInfos">
+            <div class="VisualizerInfos">
                 <h1>VISUALIZAR E EDITAR</h1>
                 <h2>Para visualizar, editar ou excluir os dizimistas cadastrados, clique no botão abaixo</h2>
                 <a href="/cadastro-geral/editar">Visualizar Dizimistas</a>

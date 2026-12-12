@@ -1,5 +1,5 @@
 window.addEventListener("click", (e) => {
-  if (e.target.classList.contains("remove")) {
+  if (e.target.classList.contains("Remove")) {
     let id = e.target.getAttribute("data-id");
     let confirmation = window.confirm("Tem certeza que deseja excluir?");
     if (confirmation)

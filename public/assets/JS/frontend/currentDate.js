@@ -1,2 +1,2 @@
-const getDateElement = (document.querySelector(".date").innerHTML =
+const currentYear = (document.querySelector(".Date").innerHTML =
   new Date().getFullYear());

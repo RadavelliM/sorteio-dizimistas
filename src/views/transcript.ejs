@@ -11,25 +11,25 @@
 </head>
 <body>
     
-    <div class="visualizer">
+    <div class="Visualizer">
 
         <%- include('common/navbar') %>
 
-        <div class="visualizerArea">
+        <div class="VisualizerArea">
 
-                <div class="visualizerInfos">
+                <div class="VisualizerInfos">
                     <h2>Área para visualizar o histórico de dizimistas sorteados</h2>
                 </div>
 
                 
                 <% if (messages.success && messages.success.length > 0) { %>
-                    <div class="successMessage">
+                    <div class="SuccessMessage">
                         <%= messages.success %>
                     </div>
                 <% } %>
 
                 <% if (messages.error && messages.error.length > 0) { %>
-                    <div class="errorMessage">
+                    <div class="ErrorMessage">
                         <% messages.error.forEach(err => { %>
                             <p style="margin: 0;"><%= err %></p>
                         <% }) %>
@@ -37,11 +37,11 @@
                 <% } %>
                 
 
-                <% if (dizimistas.length > 0) { %>
+                <% if (tithers.length > 0) { %>
 
-                <div class="transcriptTither">
+                <div class="TranscriptTither">
 
-                    <table border="1" align="center" class="transcript" cellspacing="0" cellpaddding="0">
+                    <table border="1" align="center" class="Transcript" cellspacing="0" cellpaddding="0">
                         <thead>
                             <tr>
                                 <th>Código</th>
@@ -59,25 +59,25 @@
                         </thead>
     
                         <tbody>
-                                <% dizimistas.forEach(dizimista => { %>
+                                <% tithers.forEach(tither => { %>
                                     <tr>
-                                        <td> <%= dizimista.dizimista_id %> </td>
-                                        <td> <%= dizimista.dizimista_nome %> </td>
-                                        <td> <%= dizimista.dizimista_sobrenome %> </td>
-                                        <td> <%= dizimista.dizimista_telefone %> </td>
-                                        <td> <%= dizimista.dizimista_bairro %> </td>
-                                        <td> <%= dizimista.dizimista_rua %> </td>
-                                        <td> <%= dizimista.dizimista_numero_casa %> </td>
-                                        <td> <%= dizimista.categoria_nome %> </td>
-                                    <% if (dizimista.dizimista_presente == 1) { %>
+                                        <td> <%= tither.dizimista_id %> </td>
+                                        <td> <%= tither.dizimista_nome %> </td>
+                                        <td> <%= tither.dizimista_sobrenome %> </td>
+                                        <td> <%= tither.dizimista_telefone %> </td>
+                                        <td> <%= tither.dizimista_bairro %> </td>
+                                        <td> <%= tither.dizimista_rua %> </td>
+                                        <td> <%= tither.dizimista_numero_casa %> </td>
+                                        <td> <%= tither.categoria_nome %> </td>
+                                    <% if (tither.dizimista_presente == 1) { %>
                                         <td>Sim</td>
                                     <% } else { %>
                                         <td>Não</td>
                                     <% } %>
-                                        <td> <%= dizimista.dizimista_data %> </td>
+                                        <td> <%= tither.dizimista_data %> </td>
                                         <td>
-                                            <a href="/dizimista-sorteado/editar/<%= dizimista.dizimista_sorteado_id %>">
-                                                <img class="image edit" src="/assets/IMAGES/edit.svg" alt="">
+                                            <a href="/dizimista-sorteado/editar/<%= tither.dizimista_sorteado_id %>">
+                                                <img class="Image Edit" src="/assets/IMAGES/edit.svg" alt="">
                                             </a>
                                         </td>
                                     </tr>
@@ -92,10 +92,10 @@
 
                     <% } else { %>
 
-                        <div class="listAllRegisterWarning">
+                        <div class="ListAllRegisterWarning">
                             <h1>Nenhum dizimista sorteado até o momento</h1>
     
-                            <h2 class="registerNewTitherAdvice">Para sortear dizimistas, clique no botão abaixo:</h2>
+                            <h2 class="RegisterNewTitherAdvice">Para sortear dizimistas, clique no botão abaixo:</h2>
                             <a href="/sorteio-dizimista">Sortear Dizimistas</a>
                         </div>
 

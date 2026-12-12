@@ -4,21 +4,21 @@ class TitherModel {
     constructor(body) {
         this.body = body;
         this.errors = [];
-        this.dizimista = null;
+        this.tither = null;
     }
 
-    capitalizarIniciais(texto) {
-        if (!texto) return "";
-        return texto
+    capitalizeInitials(text) {
+        if (!text) return "";
+        return text
             .toLowerCase()
             .split(" ")
-            .map((palavra) => {
-                return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+            .map((word) => {
+                return word.charAt(0).toUpperCase() + word.slice(1);
             })
             .join(" ");
     }
 
-    valida() {
+    validate() {
         const categories = [1, 2, 3];
         const regexNumber = /^\d+$/;
         const regexPhone = /^\(\d{2}\) 9 \d{4}-\d{4}$/;
@@ -57,14 +57,14 @@ class TitherModel {
         if (!categories.includes(Number(this.body.category)))
             this.errors.push("A categoria informada não é aceita");
 
-        this.limpaDados();
+        this.cleanData();
     }
 
-    limpaDados() {
+    cleanData() {
         this.body = {
             code: Number(this.body.code),
-            name: this.capitalizarIniciais(this.body.name.trim()),
-            surname: this.capitalizarIniciais(this.body.surname.trim()),
+            name: this.capitalizeInitials(this.body.name.trim()),
+            surname: this.capitalizeInitials(this.body.surname.trim()),
             neighborhood: this.body.neighborhood.trim(),
             street: this.body.street.trim(),
             housenumber: Number(this.body.housenumber),
@@ -73,8 +73,8 @@ class TitherModel {
         };
     }
 
-    async cadastrar() {
-        this.valida();
+    async register() {
+        this.validate();
         if (this.errors.length > 0) return;
         const date = new Date().toLocaleString("pt-BR");
         try {
@@ -101,7 +101,7 @@ class TitherModel {
         }
     }
 
-    static async buscarTodos() {
+    static async findAll() {
         try {
             const db = await openDb();
             return await db.all(
@@ -120,7 +120,7 @@ class TitherModel {
         }
     }
 
-    static async getByID(id) {
+    static async getById(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -138,7 +138,7 @@ class TitherModel {
         }
     }
 
-    static async getByIdAndCellphone(id, phone) {
+    static async getByIdAndPhone(id, phone) {
         try {
             const db = await openDb();
             return await db.all(
@@ -156,12 +156,12 @@ class TitherModel {
         }
     }
 
-    static async getByCellPhone(cellphone) {
+    static async getByPhone(phone) {
         try {
             const db = await openDb();
             return await db.all(
                 `SELECT dizimista_id FROM DIZIMISTAS_TOTAIS WHERE dizimista_telefone = ?`,
-                [cellphone],
+                [phone],
             );
         } catch (e) {
             console.error(e);
@@ -169,7 +169,7 @@ class TitherModel {
         }
     }
 
-    static async deletar(id) {
+    static async delete(id) {
         try {
             const db = await openDb();
             await db.run(
@@ -183,17 +183,17 @@ class TitherModel {
         }
     }
 
-    static async deleteChain(id) {
+    static async deleteMany(ids) {
         try {
             const db = await openDb();
 
-            const placeholders = id.map(() => "?").join(", ");
+            const placeholders = ids.map(() => "?").join(", ");
 
             await db.run(
                 `
           DELETE FROM DIZIMISTAS_TOTAIS WHERE dizimista_id IN (${placeholders})
         `,
-                id,
+                ids,
             );
             return true;
         } catch (e) {
@@ -202,8 +202,8 @@ class TitherModel {
         }
     }
 
-    async Update(id) {
-        this.valida();
+    async update(id) {
+        this.validate();
         if (this.errors.length > 0) return;
         try {
             const db = await openDb();

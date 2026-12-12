@@ -1,163 +1,176 @@
-const COLORS = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71"];
-const MAX_SLICES = 180;
-const MAX_NUMBER = 100000;
-const FULL_TURN = Math.PI * 2;
+const colors = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71"];
+const maxSlices = 180;
+const maxNumber = 100000;
+const fullTurn = Math.PI * 2;
 
-const input = document.getElementById("maximo");
-const button = document.getElementById("start");
-const errorMessage = document.getElementById("warning");
-const display = document.getElementById("visor");
-const result = document.getElementById("resultado");
-const canvas = document.getElementById("roulette");
-const ctx = canvas.getContext("2d");
+const maximumInput = document.getElementById("Maximum");
+const spinButton = document.getElementById("Start");
+const warningContainer = document.getElementById("Warning");
+const numberDisplay = document.getElementById("Display");
+const resultDisplay = document.getElementById("ResultText");
+const rouletteCanvas = document.getElementById("Roulette");
+const context = rouletteCanvas.getContext("2d");
 
-let total = 2;
+let participantCount = 2;
 let isValid = false;
 let rotation = 0;
 let isSpinning = false;
 
-function getSliceColor(i, count) {
-  if (i === count - 1 && i % COLORS.length === 0) return COLORS[1];
-  return COLORS[i % COLORS.length];
+function getSliceColor(sliceIndex, sliceCount) {
+  if (sliceIndex === sliceCount - 1 && sliceIndex % colors.length === 0) {
+    return colors[1];
+  }
+  return colors[sliceIndex % colors.length];
 }
 
 function draw() {
-  const size = canvas.clientWidth;
-  const scale = window.devicePixelRatio || 1;
-  canvas.width = canvas.height = Math.round(size * scale);
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const canvasSize = rouletteCanvas.clientWidth;
+  const pixelScale = window.devicePixelRatio || 1;
+  rouletteCanvas.width = rouletteCanvas.height = Math.round(canvasSize * pixelScale);
+  context.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
 
-  const center = size / 2;
-  const radius = center - 4;
-  const slices = Math.min(total, MAX_SLICES);
-  const angle = FULL_TURN / slices;
+  const wheelCenter = canvasSize / 2;
+  const wheelRadius = wheelCenter - 4;
+  const sliceCount = Math.min(participantCount, maxSlices);
+  const sliceAngle = fullTurn / sliceCount;
 
-  ctx.translate(center, center);
-  ctx.rotate(rotation - Math.PI / 2);
+  context.translate(wheelCenter, wheelCenter);
+  context.rotate(rotation - Math.PI / 2);
 
-  for (let i = 0; i < slices; i++) {
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, radius, i * angle, (i + 1) * angle);
-    ctx.closePath();
-    ctx.fillStyle = getSliceColor(i, slices);
-    ctx.fill();
+  for (let sliceIndex = 0; sliceIndex < sliceCount; sliceIndex++) {
+    context.beginPath();
+    context.moveTo(0, 0);
+    context.arc(
+      0,
+      0,
+      wheelRadius,
+      sliceIndex * sliceAngle,
+      (sliceIndex + 1) * sliceAngle,
+    );
+    context.closePath();
+    context.fillStyle = getSliceColor(sliceIndex, sliceCount);
+    context.fill();
   }
 
-  if (isValid && total <= 100) {
-    const fontSize = Math.max(9, Math.min(22, radius * angle * 0.5));
-    ctx.font = `bold ${fontSize}px system-ui, sans-serif`;
-    ctx.fillStyle = "#111";
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-    for (let i = 0; i < total; i++) {
-      ctx.save();
-      ctx.rotate((i + 0.5) * angle);
-      ctx.fillText(i + 1, radius - 26, 0);
-      ctx.restore();
+  if (isValid && participantCount <= 100) {
+    const fontSize = Math.max(9, Math.min(22, wheelRadius * sliceAngle * 0.5));
+    context.font = `bold ${fontSize}px system-ui, sans-serif`;
+    context.fillStyle = "#111";
+    context.textAlign = "right";
+    context.textBaseline = "middle";
+    for (let sliceIndex = 0; sliceIndex < participantCount; sliceIndex++) {
+      context.save();
+      context.rotate((sliceIndex + 0.5) * sliceAngle);
+      context.fillText(sliceIndex + 1, wheelRadius - 26, 0);
+      context.restore();
     }
   }
 
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.18, 0, FULL_TURN);
-  ctx.fillStyle = "#fff";
-  ctx.fill();
+  context.beginPath();
+  context.arc(0, 0, wheelRadius * 0.18, 0, fullTurn);
+  context.fillStyle = "#fff";
+  context.fill();
 
   updateDisplay();
 }
 
 function getNumberAtPointer() {
-  const a = ((-rotation % FULL_TURN) + FULL_TURN) % FULL_TURN;
-  return (Math.floor((a / FULL_TURN) * total) % total) + 1;
+  const pointerAngle = ((-rotation % fullTurn) + fullTurn) % fullTurn;
+  return (Math.floor((pointerAngle / fullTurn) * participantCount) %
+    participantCount) + 1;
 }
 
 function updateDisplay() {
-  display.textContent = "";
+  numberDisplay.textContent = "";
   if (!isValid) return;
-  const current = getNumberAtPointer();
-  const neighbors = total >= 5 ? 2 : 0;
-  for (let d = -neighbors; d <= neighbors; d++) {
+  const currentNumber = getNumberAtPointer();
+  const neighborCount = participantCount >= 5 ? 2 : 0;
+  for (let offset = -neighborCount; offset <= neighborCount; offset++) {
     const item = document.createElement("span");
-    item.textContent = ((current - 1 + d + total) % total) + 1;
-    if (d === 0) item.className = "atual";
-    display.appendChild(item);
+    item.textContent =
+      ((currentNumber - 1 + offset + participantCount) % participantCount) + 1;
+    if (offset === 0) item.className = "Current";
+    numberDisplay.appendChild(item);
   }
 }
 
-function getRandomInt(n) {
-  const limit = Math.floor(2 ** 32 / n) * n;
+function getRandomInt(maximum) {
+  const limit = Math.floor(2 ** 32 / maximum) * maximum;
   const buffer = new Uint32Array(1);
   do {
     crypto.getRandomValues(buffer);
   } while (buffer[0] >= limit);
-  return buffer[0] % n;
+  return buffer[0] % maximum;
 }
 
 function spin() {
   if (!isValid || isSpinning) return;
   isSpinning = true;
-  button.disabled = input.disabled = true;
-  result.textContent = "";
+  spinButton.disabled = maximumInput.disabled = true;
+  resultDisplay.textContent = "";
 
-  const winner = getRandomInt(total);
-  const target = FULL_TURN - ((winner + 0.5) / total) * FULL_TURN;
-  const start = rotation % FULL_TURN;
-  const end = target + FULL_TURN * 6;
+  const winningNumber = getRandomInt(participantCount);
+  const targetRotation =
+    fullTurn - ((winningNumber + 0.5) / participantCount) * fullTurn;
+  const initialRotation = rotation % fullTurn;
+  const finalRotation = targetRotation + fullTurn * 6;
   const duration = 5000;
   const startTime = performance.now();
 
-  function animateFrame(now) {
-    const t = Math.min((now - startTime) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 4);
-    rotation = start + (end - start) * eased;
+  function animateFrame(currentTime) {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+    const easedProgress = 1 - Math.pow(1 - progress, 4);
+    rotation =
+      initialRotation + (finalRotation - initialRotation) * easedProgress;
     draw();
-    if (t < 1) return requestAnimationFrame(animateFrame);
+    if (progress < 1) return requestAnimationFrame(animateFrame);
     isSpinning = false;
-    button.disabled = input.disabled = false;
-    result.textContent = `Número sorteado: ${winner + 1}`;
+    spinButton.disabled = maximumInput.disabled = false;
+    resultDisplay.textContent = `Número sorteado: ${winningNumber + 1}`;
   }
   requestAnimationFrame(animateFrame);
 }
 
-input.addEventListener("input", () => {
-  CleanAllPreviousMessages();
-  const value = Number(input.value);
-  isValid = Number.isInteger(value) && value >= 2 && value <= MAX_NUMBER;
-  total = isValid ? value : 2;
+maximumInput.addEventListener("input", () => {
+  clearPreviousMessages();
+  const inputValue = Number(maximumInput.value);
+  isValid =
+    Number.isInteger(inputValue) && inputValue >= 2 && inputValue <= maxNumber;
+  participantCount = isValid ? inputValue : 2;
   rotation = 0;
-  button.disabled = !isValid;
-  result.textContent = "";
-  isValid || input.value === ""
+  spinButton.disabled = !isValid;
+  resultDisplay.textContent = "";
+  isValid || maximumInput.value === ""
     ? ""
-    : CreateFieldErrorMessage(
-        `Digite um número inteiro entre 2 e ${MAX_NUMBER}.`,
+    : createFieldErrorMessage(
+        `Digite um número inteiro entre 2 e ${maxNumber}.`,
       );
   draw();
 });
 
-button.addEventListener("click", spin);
+spinButton.addEventListener("click", spin);
 window.addEventListener("resize", draw);
 draw();
 
-const CleanAllPreviousMessages = () => {
-  const raffleWarning = document
-    .querySelectorAll(".raffleWarning")
-    .forEach((entries) => entries.remove());
+const clearPreviousMessages = () => {
+  document
+    .querySelectorAll(".RaffleWarning")
+    .forEach((element) => element.remove());
 };
 
-const CreateFieldErrorMessage = (message) => {
+const createFieldErrorMessage = (message) => {
   const element = document.createElement("p");
   element.innerHTML = message;
-  element.setAttribute("class", "raffleWarning");
-  errorMessage.appendChild(element);
+  element.setAttribute("class", "RaffleWarning");
+  warningContainer.appendChild(element);
 };
 
-const check = () => {
-  button.addEventListener("click", (e) => {
-    input.value < 2
-      ? CreateFieldErrorMessage("O campo de número não pode estar vazio.")
+const validateMinimumParticipants = () => {
+  spinButton.addEventListener("click", () => {
+    maximumInput.value < 2
+      ? createFieldErrorMessage("O campo de número não pode estar vazio.")
       : "";
   });
 };
 
-check();
+validateMinimumParticipants();

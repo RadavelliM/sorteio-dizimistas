@@ -11,25 +11,25 @@
 </head>
 <body>
     
-    <div class="visualizer">
+    <div class="Visualizer">
 
         <%- include('common/navbar') %>
 
-        <div class="visualizerArea">
+        <div class="VisualizerArea">
 
-                <div class="visualizerInfos">
+                <div class="VisualizerInfos">
                     <h2>Área para visualizar, editar ou excluir dizimistas cadastrados</h2>
                 </div>
 
                 
                 <% if (messages.success && messages.success.length > 0) { %>
-                    <div class="successMessage">
+                    <div class="SuccessMessage">
                         <%= messages.success %>
                     </div>
                 <% } %>
 
                 <% if (messages.error && messages.error.length > 0) { %>
-                    <div class="errorMessage">
+                    <div class="ErrorMessage">
                         <% messages.error.forEach(err => { %>
                             <p style="margin: 0;"><%= err %></p>
                         <% }) %>
@@ -37,9 +37,9 @@
                 <% } %>
 
 
-                <% if (dizimistas.length > 0) { %>
+                <% if (tithers.length > 0) { %>
 
-                <div class="crudTither">
+                <div class="CrudTither">
     
                     <table border="1" align="center" cellspacing="0" cellpadding="0">
                         <thead>
@@ -59,29 +59,29 @@
                         </thead>
     
                         <tbody>
-                                <% dizimistas.forEach(dizimista => { %>
+                                <% tithers.forEach(tither => { %>
                                     <tr>
-                                        <td> <input class="select" type="checkbox" name="" id=""> </td>
-                                        <td> <%= dizimista.dizimista_id %> </td>
-                                        <td> <%= dizimista.dizimista_nome %> </td>
-                                        <td> <%= dizimista.dizimista_sobrenome %> </td>
-                                        <td> <%= dizimista.dizimista_telefone %> </td>
-                                        <td> <%= dizimista.dizimista_bairro %> </td>
-                                        <td> <%= dizimista.dizimista_rua %> </td>
-                                        <td> <%= dizimista.dizimista_numero_casa %> </td>
-                                        <td> <%= dizimista.categoria_nome %> </td>
-                                        <% if (dizimista.dizimista_id === dizimista.dizimista_do_mes_id) { %>
+                                        <td> <input class="Select" type="checkbox" name="" id=""> </td>
+                                        <td> <%= tither.dizimista_id %> </td>
+                                        <td> <%= tither.dizimista_nome %> </td>
+                                        <td> <%= tither.dizimista_sobrenome %> </td>
+                                        <td> <%= tither.dizimista_telefone %> </td>
+                                        <td> <%= tither.dizimista_bairro %> </td>
+                                        <td> <%= tither.dizimista_rua %> </td>
+                                        <td> <%= tither.dizimista_numero_casa %> </td>
+                                        <td> <%= tither.categoria_nome %> </td>
+                                        <% if (tither.dizimista_id === tither.dizimista_do_mes_id) { %>
                                             <td>Sim</td>
                                         <% } else { %>
                                             <td>Não</td>
                                         <% } %>
 
-                                        <td class="tableActions">
-                                            <a href="/cadastro-geral/editar/infos?id=<%= dizimista.dizimista_id %>&cellphone=<%= dizimista.dizimista_telefone %>">
-                                                <img class="image edit" src="/assets/IMAGES/edit.svg" alt="Editar">
+                                        <td class="TableActions">
+                                            <a href="/cadastro-geral/editar/infos?id=<%= tither.dizimista_id %>&cellphone=<%= tither.dizimista_telefone %>">
+                                                <img class="Image Edit" src="/assets/IMAGES/edit.svg" alt="Editar">
                                             </a>
-                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
-                                                <img data-id="<%= dizimista.dizimista_id %>" class="image remove" src="/assets/IMAGES/delete.svg" alt="Excluir">
+                                            <a class="Delete" data-id="<%= tither.dizimista_id %>" href="#">
+                                                <img data-id="<%= tither.dizimista_id %>" class="Image Remove" src="/assets/IMAGES/delete.svg" alt="Excluir">
                                             </a>
                                         </td>
                                     </tr>
@@ -90,9 +90,9 @@
                             </tbody>
                     </table>
     
-                    <div class="titherOptions">
-                        <button class="insertSelected" disabled>Adicionar Participantes <span class="rowsNumber"></span></button>
-                        <button class="removeSelected" disabled>Excluir Selecionados <span class="rowsNumber"></span></button>
+                    <div class="TitherOptions">
+                        <button class="InsertSelected" disabled>Adicionar Participantes <span class="RowsNumber"></span></button>
+                        <button class="RemoveSelected" disabled>Excluir Selecionados <span class="RowsNumber"></span></button>
                     </div>
 
                 </div>
@@ -100,10 +100,10 @@
 
                     <% } else { %>
 
-                        <div class="listAllRegisterWarning">
+                        <div class="ListAllRegisterWarning">
                             <h1>Nenhum dizimista cadastrado até o momento</h1>
     
-                            <h2 class="registerNewTitherAdvice">Para cadastrar dizimistas, clique no botão abaixo:</h2>
+                            <h2 class="RegisterNewTitherAdvice">Para cadastrar dizimistas, clique no botão abaixo:</h2>
                             <a href="/cadastro-geral">Cadastrar Dizimistas</a>
                         </div>
 

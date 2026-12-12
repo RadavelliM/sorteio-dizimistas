@@ -14,48 +14,48 @@
     <%- include('common/navbar') %>
 
     
-    <div class="updateTither">
+    <div class="UpdateTither">
 
-        <div class="updateInfos">
+        <div class="UpdateInfos">
             <h1>Área para atualizar informações de dizimistas sorteados</h1>
 
         </div>
 
-        <div class="form">
+        <div class="Form">
             
-            <% if (dizimistas.length > 0) { %>
+            <% if (tithers.length > 0) { %>
 
-            <form action="" class="formSubmit" method="post">
+            <form action="" class="FormSubmit" method="post">
 
-                <% dizimistas.forEach(dizimista => { %>
+                <% tithers.forEach(tither => { %>
 
-                <div class="showInfos">
-                    <h2>ID: <span><%= dizimista.dizimista_id %></span></h2>
-                    <h2>Nome: <span><%= dizimista.dizimista_nome %></span></h2>
-                    <h2>Sobrenome: <span><%= dizimista.dizimista_sobrenome %></span></h2>
-                    <h2>Telefone: <span><%= dizimista.dizimista_telefone %></span></h2>
-                    <h2>Bairro: <span><%= dizimista.dizimista_bairro %></span></h2>
-                    <h2>Rua: <span><%= dizimista.dizimista_rua %></span></h2>
-                    <h2>Número: <span><%= dizimista.dizimista_numero_casa %></span></h2>
-                    <h2>Categoria: <span><%= dizimista.dizimista_categoria %></span></h2>
-                    <h2>Data: <span><%= dizimista.dizimista_data %></span></h2>
+                <div class="ShowInfos">
+                    <h2>ID: <span><%= tither.dizimista_id %></span></h2>
+                    <h2>Nome: <span><%= tither.dizimista_nome %></span></h2>
+                    <h2>Sobrenome: <span><%= tither.dizimista_sobrenome %></span></h2>
+                    <h2>Telefone: <span><%= tither.dizimista_telefone %></span></h2>
+                    <h2>Bairro: <span><%= tither.dizimista_bairro %></span></h2>
+                    <h2>Rua: <span><%= tither.dizimista_rua %></span></h2>
+                    <h2>Número: <span><%= tither.dizimista_numero_casa %></span></h2>
+                    <h2>Categoria: <span><%= tither.dizimista_categoria %></span></h2>
+                    <h2>Data: <span><%= tither.dizimista_data %></span></h2>
                 </div>
                 
-                <div class="inputs">
-                    <label for="titherPresent">Dizimista Presente?:</label>
-                    <select name="titherPresent" id="present" required>
-                        <option value="1" <%= dizimista.dizimista_presente == '1' ? 'selected' : '' %>>Sim</option>
-                        <option value="0" <%= dizimista.dizimista_presente == '0' ? 'selected' : '' %>>Não</option>
+                <div class="Inputs">
+                    <label for="TitherPresent">Dizimista Presente?:</label>
+                    <select name="titherPresent" id="Present" required>
+                        <option value="1" <%= tither.dizimista_presente == '1' ? 'selected' : '' %>>Sim</option>
+                        <option value="0" <%= tither.dizimista_presente == '0' ? 'selected' : '' %>>Não</option>
                     </select>
                 </div>
     
-                <div class="inputs">
-                    <input type="submit" value="Salvar" class="submit">
+                <div class="Inputs">
+                    <input type="submit" value="Salvar" class="Submit">
                 </div>
 
 
-                <% if (dizimistas.length > 1) { %>
-                    <div class="separator"></div>
+                <% if (tithers.length > 1) { %>
+                    <div class="Separator"></div>
                 <% } else { %>
                 <% } %>
 
@@ -68,7 +68,7 @@
                     <div class="ListTitherRequiredWarning">
                         <h1>Nenhum dizimista informado</h1>
 
-                        <h2 class="registerNewTitherAdvice">
+                        <h2 class="RegisterNewTitherAdvice">
                             Nenhum dizimista foi encontrado. 
                             Verifique o ID correto ou clique no botão abaixo para cadastrar um dizimista:
                         </h2>

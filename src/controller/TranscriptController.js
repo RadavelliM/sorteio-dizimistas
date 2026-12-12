@@ -1,10 +1,10 @@
 const TranscriptModel = require("../model/TranscriptModel");
 
-exports.Transcript = async (req, res) => {
+exports.getAll = async (req, res) => {
   try {
-    const dizimistas = await TranscriptModel.getAll();
+    const tithers = await TranscriptModel.getAll();
     res.render("transcript", {
-      dizimistas,
+      tithers,
       messages: {
         success: req.flash("success"),
         error: req.flash("error"),
@@ -15,18 +15,18 @@ exports.Transcript = async (req, res) => {
   }
 };
 
-exports.GetId = async (id) => {
+exports.isTitherMissing = async (id) => {
   try {
-    const dizimistas = await TranscriptModel.GetId(id);
+    const tithers = await TranscriptModel.getMonthlyTitherById(id);
 
-    if (dizimistas.length > 0) return false;
+    if (tithers.length > 0) return false;
     return true;
   } catch (e) {
     console.log(e);
   }
 };
 
-exports.Register = async (req, res) => {
+exports.register = async (req, res) => {
   try {
     const { id } = req.body;
 
@@ -35,9 +35,9 @@ exports.Register = async (req, res) => {
       return res.redirect("/sorteio-dizimista");
     }
 
-    const call = await this.GetId(id);
+    const isMissing = await this.isTitherMissing(id);
 
-    if (call) {
+    if (isMissing) {
       req.flash(
         "error",
         "Não existe nenhum dizimista cadastrado neste mês com esse código",
@@ -45,11 +45,11 @@ exports.Register = async (req, res) => {
       return res.redirect("/sorteio-dizimista");
     }
 
-    const Transcript = new TranscriptModel(req.body);
-    const dizimistas = await Transcript.Cadastrar();
+    const transcript = new TranscriptModel(req.body);
+    await transcript.register();
 
-    if (Transcript.errors.length > 0) {
-      req.flash("error", Transcript.errors);
+    if (transcript.errors.length > 0) {
+      req.flash("error", transcript.errors);
       return res.redirect("/sorteio-dizimista");
     }
 
@@ -60,33 +60,33 @@ exports.Register = async (req, res) => {
   }
 };
 
-exports.GetRaffleById = async (id) => {
+exports.isRaffleEntryMissing = async (id) => {
   try {
-    const dizimistas = await TranscriptModel.GetRaffleById(id);
-    if (dizimistas.length > 0) return false;
+    const tithers = await TranscriptModel.getRaffleEntryById(id);
+    if (tithers.length > 0) return false;
     return true;
   } catch (e) {
     console.log(e);
   }
 };
 
-exports.Edit = async (req, res) => {
+exports.edit = async (req, res) => {
   try {
     const { id } = req.params;
-    const dizimistas = await TranscriptModel.Edit(id);
-    res.render("updateTranscript", { dizimistas });
+    const tithers = await TranscriptModel.getRaffleEntryForEdit(id);
+    res.render("updateTranscript", { tithers });
   } catch (e) {
     console.log(e);
   }
 };
 
-exports.Update = async (req, res) => {
+exports.update = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const call = await this.GetRaffleById(id);
+    const isMissing = await this.isRaffleEntryMissing(id);
 
-    if (call) {
+    if (isMissing) {
       req.flash(
         "error",
         "Não existe nenhum dizimista cadastrado neste mês com esse código",
@@ -94,11 +94,11 @@ exports.Update = async (req, res) => {
       return res.redirect("/dizimistas-sorteados");
     }
 
-    const Transcript = new TranscriptModel(req.body);
-    const dizimistas = await Transcript.Update(id);
+    const transcript = new TranscriptModel(req.body);
+    await transcript.update(id);
 
-    if (Transcript.errors.length > 0) {
-      req.flash("error", Transcript.errors);
+    if (transcript.errors.length > 0) {
+      req.flash("error", transcript.errors);
       return res.redirect("/dizimistas-sorteados");
     }
 

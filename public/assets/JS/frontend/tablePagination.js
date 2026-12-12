@@ -7,12 +7,12 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
     if (pageCount <= 1) return;
 
     const pagination = document.createElement("nav");
-    pagination.className = "tablePagination";
+    pagination.className = "TablePagination";
     pagination.setAttribute("aria-label", "Paginação da tabela");
 
     const table = tbody.closest("table");
     const tableContainer = document.createElement("div");
-    tableContainer.className = "tableContainer";
+    tableContainer.className = "TableContainer";
     table.parentNode.insertBefore(tableContainer, table);
     tableContainer.append(table);
 
@@ -26,7 +26,7 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
         pagination.replaceChildren();
 
         const firstButton = document.createElement("button");
-        firstButton.setAttribute("class", "scroll");
+        firstButton.setAttribute("class", "Scroll");
         firstButton.type = "button";
         firstButton.textContent = "«";
         firstButton.setAttribute("aria-label", "Primeira página");
@@ -35,7 +35,7 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
         pagination.append(firstButton);
 
         const previousButton = document.createElement("button");
-        previousButton.setAttribute("class", "scroll");
+        previousButton.setAttribute("class", "Scroll");
         previousButton.type = "button";
         previousButton.textContent = "‹";
         previousButton.setAttribute("aria-label", "Página anterior");
@@ -47,13 +47,13 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
 
         for (let page = 1; page <= pageCount; page += 1) {
             const pageButton = document.createElement("button");
-            pageButton.setAttribute("class", "scroll");
+            pageButton.setAttribute("class", "Scroll");
             pageButton.type = "button";
             pageButton.textContent = page;
             pageButton.setAttribute("aria-label", `Página ${page}`);
 
             if (page === currentPage) {
-                pageButton.classList.add("currentPage");
+                pageButton.classList.add("CurrentPage");
                 pageButton.setAttribute("aria-current", "page");
             } else {
                 pageButton.addEventListener("click", () => renderPage(page));
@@ -63,7 +63,7 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
         }
 
         const nextButton = document.createElement("button");
-        nextButton.setAttribute("class", "scroll");
+        nextButton.setAttribute("class", "Scroll");
         nextButton.type = "button";
         nextButton.textContent = "›";
         nextButton.setAttribute("aria-label", "Próxima página");
@@ -72,7 +72,7 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
         pagination.append(nextButton);
 
         const lastButton = document.createElement("button");
-        lastButton.setAttribute("class", "scroll");
+        lastButton.setAttribute("class", "Scroll");
         lastButton.type = "button";
         lastButton.textContent = "»";
         lastButton.setAttribute("aria-label", "Última página");
@@ -88,7 +88,7 @@ document.querySelectorAll("table tbody").forEach((tbody) => {
 const scroll = () => {
     const scrollButton = document.body.addEventListener("click", (e) => {
         if (
-            e.target.classList.contains("scroll") &&
+            e.target.classList.contains("Scroll") &&
             e.target.disabled == false
         ) {
             window.scroll({

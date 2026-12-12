@@ -15,7 +15,7 @@ describe("validação dizimistas", () => {
   test("aceita dados válidos e normaliza nomes e números", () => {
     const tither = new TitherModel(validTither());
 
-    tither.valida();
+    tither.validate();
 
     expect(tither.errors).toEqual([]);
     expect(tither.body).toMatchObject({
@@ -30,7 +30,7 @@ describe("validação dizimistas", () => {
   test("rejeita código que não contém apenas dígitos", () => {
     const tither = new TitherModel({ ...validTither(), code: "12.5" });
 
-    tither.valida();
+    tither.validate();
 
     expect(tither.errors).toContain(
       "Esse formato de número de código é inválido",
@@ -40,7 +40,7 @@ describe("validação dizimistas", () => {
   test("rejeita telefone fora do formato esperado", () => {
     const tither = new TitherModel({ ...validTither(), phone: "11999999999" });
 
-    tither.valida();
+    tither.validate();
 
     expect(tither.errors).toContain("Telefone inválido");
   });
@@ -48,7 +48,7 @@ describe("validação dizimistas", () => {
   test("rejeita categoria não permitida", () => {
     const tither = new TitherModel({ ...validTither(), category: "Outro" });
 
-    tither.valida();
+    tither.validate();
 
     expect(tither.errors).toContain("A categoria informada não é aceita");
   });

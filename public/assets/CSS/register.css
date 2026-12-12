@@ -1,29 +1,29 @@
-.register h1 {
+.Register h1 {
   margin-top: 20px;
   margin-bottom: 20px;
 }
 
-.register h2 {
+.Register h2 {
   margin-bottom: 40px;
 }
 
-.register h2 span {
+.Register h2 span {
   color: rgb(147, 179, 189);
 }
 
-.registerTither {
+.RegisterTither {
   text-align: center;
   display: flex;
   align-items: center;
   flex: 1;
 }
 
-.inputs {
+.Inputs {
   display: grid;
   place-self: center;
 }
 
-.inputs input {
+.Inputs input {
   display: block;
   margin-bottom: 25px;
   width: 250px;
@@ -39,7 +39,7 @@ input::placeholder {
   padding: 10px;
 }
 
-#category {
+#Category {
   display: block;
   margin-bottom: 25px;
   width: 250px;
@@ -47,12 +47,12 @@ input::placeholder {
   border-radius: 5px;
 }
 
-#category option {
+#Category option {
   text-align: center;
   margin-top: 80px;
 }
 
-.submit {
+.Submit {
   display: grid;
   place-self: center;
   width: 150px !important;
@@ -64,20 +64,20 @@ input::placeholder {
   font-size: 20px;
 }
 
-.submit:hover {
+.Submit:hover {
   transform: translateY(-8px);
   border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
 }
 
-.requiredField {
+.RequiredField {
   color: rgb(212, 20, 20);
   font-size: 25px;
   position: absolute;
   margin-left: 10px;
 }
 
-.visualizerInfos a {
+.VisualizerInfos a {
   color: white;
   padding: 20px;
   background-color: rgb(138, 81, 81);
@@ -87,12 +87,12 @@ input::placeholder {
   margin-top: 10px;
 }
 
-.visualizerInfos a:hover {
+.VisualizerInfos a:hover {
   border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
 }
 
-.successMessage {
+.SuccessMessage {
   background-color: #d4edda;
   color: #155724;
   padding: 10px;
@@ -105,7 +105,7 @@ input::placeholder {
   place-self: center;
 }
 
-.errorMessage {
+.ErrorMessage {
   background-color: #f8d7da;
   color: #721c24;
   padding: 10px;
@@ -128,7 +128,7 @@ input::placeholder {
   place-self: center;
 }
 
-.updateInfos {
+.UpdateInfos {
   margin-bottom: 20px;
   margin-top: 20px;
   text-align: center;
@@ -137,7 +137,7 @@ input::placeholder {
   place-self: center;
 }
 
-.updateInfos h1 {
+.UpdateInfos h1 {
   margin-bottom: 20px;
 }
 
@@ -172,21 +172,21 @@ h2 {
 }
 
 @media (max-width: 1010px) {
-  .registerTither {
+  .RegisterTither {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     flex: 1;
   }
-  .register {
+  .Register {
     margin-bottom: 40px;
   }
-  .visualizerInfos {
+  .VisualizerInfos {
     width: 95%;
     text-align: center;
   }
-  .visualizer {
+  .Visualizer {
     display: flex;
     align-items: center;
     justify-content: center;

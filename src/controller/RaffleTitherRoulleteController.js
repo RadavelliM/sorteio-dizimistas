@@ -1,9 +1,9 @@
 const RaffleModel = require("../model/RaffleModel");
 
-exports.RaffleTither = (req, res) => {
-    dizimistas = [];
+exports.raffleTither = (req, res) => {
+    const tithers = [];
     res.render("raffleTither", {
-        dizimistas,
+        tithers,
         messages: {
             success: req.flash("success"),
             error: req.flash("error"),
@@ -11,18 +11,18 @@ exports.RaffleTither = (req, res) => {
     });
 };
 
-exports.GetTithers = async (req, res) => {
+exports.getTithers = async (req, res) => {
     try {
-        const Raffle = new RaffleModel(req.body);
-        const dizimistas = await Raffle.GetTithers();
+        const raffle = new RaffleModel(req.body);
+        const tithers = await raffle.getTithers();
 
-        if (Raffle.errors.length > 0) {
-            req.flash("error", Raffle.errors);
+        if (raffle.errors.length > 0) {
+            req.flash("error", raffle.errors);
             return res.redirect("/sorteio-dizimista");
         }
 
         return res.render("raffleTither", {
-            dizimistas,
+            tithers,
             messages: {
                 success: req.flash("success"),
                 error: req.flash("error"),

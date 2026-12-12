@@ -6,7 +6,7 @@ class TranscriptModel {
         this.errors = [];
     }
 
-    valida(isRegister) {
+    validate(isRegister) {
         const present = [0, 1];
 
         if (isRegister) if (!this.body.id) this.errors.push("Código inválido");
@@ -14,7 +14,7 @@ class TranscriptModel {
             this.errors.push("Resposta inválida");
     }
 
-    static async GetId(id) {
+    static async getMonthlyTitherById(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -29,8 +29,8 @@ class TranscriptModel {
         }
     }
 
-    async Cadastrar() {
-        this.valida(true);
+    async register() {
+        this.validate(true);
         if (this.errors.length > 0) return;
         const date = new Date().toLocaleString("pt-BR");
         try {
@@ -68,7 +68,7 @@ class TranscriptModel {
         }
     }
 
-    static async GetRaffleById(id) {
+    static async getRaffleEntryById(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -83,7 +83,7 @@ class TranscriptModel {
         }
     }
 
-    static async Edit(id) {
+    static async getRaffleEntryForEdit(id) {
         try {
             const db = await openDb();
             return await db.all(
@@ -101,8 +101,8 @@ class TranscriptModel {
         }
     }
 
-    async Update(id) {
-        this.valida(false);
+    async update(id) {
+        this.validate(false);
         if (this.errors.length > 0) return;
         try {
             const db = await openDb();

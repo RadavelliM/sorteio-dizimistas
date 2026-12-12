@@ -15,22 +15,22 @@ nav a {
   color: white;
 }
 
-nav .churchImage {
+nav .ChurchImage {
   margin-left: 20px;
   cursor: pointer;
 }
 
-.churchImage img {
+.ChurchImage img {
   width: 70px;
   height: 70px;
 }
 
-.menu {
+.Menu {
   display: none;
   transition: 0.5s;
 }
 
-.menu .menuButton .line {
+.Menu .MenuButton .Line {
   height: 4px;
   width: 50px;
   background-color: white;
@@ -41,11 +41,11 @@ nav .churchImage {
   transition: 500ms;
 }
 
-.menu .menuButton:hover .line {
+.Menu .MenuButton:hover .Line {
   background-color: grey;
 }
 
-.sidenav {
+.SideNav {
   height: 100vh;
   width: 0px;
   position: fixed;
@@ -58,7 +58,7 @@ nav .churchImage {
   z-index: 10000;
 }
 
-.sidenav a {
+.SideNav a {
   text-decoration: none;
   font-size: 25px;
   color: rgb(255, 255, 255);
@@ -67,39 +67,39 @@ nav .churchImage {
   margin-left: 15px;
 }
 
-.sidenav a:hover {
+.SideNav a:hover {
   color: grey;
 }
 
-.closebutton {
+.CloseButton {
   font-size: 45px !important;
   width: 1%;
   transition: 500ms;
 }
 
-.closebutton:hover {
+.CloseButton:hover {
   color: grey;
 }
 
-.menuButton {
+.MenuButton {
   cursor: pointer;
 }
 
-.menuActions a {
+.MenuActions a {
   transition: 500ms;
 }
 
-.menuActions a:hover {
+.MenuActions a:hover {
   transform: translateX(15px) !important;
 }
 
 /* RESPONSIVIDADE */
 
 @media (max-width: 1240px) {
-  .menu {
+  .Menu {
     display: grid;
   }
-  .navActions {
+  .NavActions {
     display: none;
   }
 }

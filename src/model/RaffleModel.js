@@ -6,15 +6,15 @@ class RaffleModel {
         this.errors = [];
     }
 
-    valida() {
+    validate() {
         const categories = [1, 2, 3];
         if (!categories.includes(Number(this.body.category))) {
             this.errors.push("Categoria Inválida");
         }
     }
 
-    async GetTithers() {
-        this.valida();
+    async getTithers() {
+        this.validate();
         try {
             const db = await openDb();
             return await db.all(

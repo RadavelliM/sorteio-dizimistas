@@ -9,29 +9,29 @@
   <script defer src="/assets/JS/frontend/base.js"></script>
   <title>SORTEIO GERAL</title>
 </head>
-<body class="raffle-page">
+<body class="RafflePage">
   <%- include('common/navbar') %>
 
-  <main class="raffle">
+  <main class="Raffle">
     <h2>SORTEIO GERAL</h2>
-    <p class="subtitle">Informe o número máximo de participantes para gerar a roleta.</p>
+    <p class="Subtitle">Informe o número máximo de participantes para gerar a roleta.</p>
 
-    <div class="input-group">
-      <label for="maximo">Total de Participantes (mínimo 2):</label>
-      <input type="number" id="maximo" min="2" max="100000" step="1" inputmode="numeric" placeholder="Ex: 50" class="numberForbidden">
-      <div id="warning" role="alert"></div>
-      <button type="button" id="start" disabled>Girar Roleta!</button>
+    <div class="InputGroup">
+      <label for="Maximum">Total de Participantes (mínimo 2):</label>
+      <input type="number" id="Maximum" min="2" max="100000" step="1" inputmode="numeric" placeholder="Ex: 50" class="NumberForbidden">
+      <div id="Warning" role="alert"></div>
+      <button type="button" id="Start" disabled>Girar Roleta!</button>
     </div>
 
-    <div id="visor"></div>
+    <div id="Display"></div>
 
-    <div class="wheel-container">
-      <div class="pointer"></div>
-      <canvas id="roulette"></canvas>
+    <div class="WheelContainer">
+      <div class="Pointer"></div>
+      <canvas id="Roulette"></canvas>
     </div>
 
-    <div class="result">
-      <p id="resultado" aria-live="polite"></p>
+    <div class="Result">
+      <p id="ResultText" aria-live="polite"></p>
     </div>
   </main>
 

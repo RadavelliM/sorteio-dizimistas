@@ -6,15 +6,15 @@ body {
   justify-content: center;
 }
 
-.raffle,
-.raffle * {
+.Raffle,
+.Raffle * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.raffle {
+.Raffle {
   margin-top: 40px;
   flex: 1 0 auto;
   display: flex;
@@ -28,15 +28,15 @@ body {
   text-align: center;
 }
 
-.raffle h2 {
+.Raffle h2 {
   color: #2c3e50;
 }
 
-.raffle .subtitle {
+.Raffle .Subtitle {
   color: #7f8c8d;
 }
 
-.raffle .input-group {
+.Raffle .InputGroup {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -45,12 +45,12 @@ body {
   max-width: 500px;
 }
 
-.raffle .input-group label {
+.Raffle .InputGroup label {
   font-weight: 600;
   font-size: 0.9rem;
 }
 
-.raffle .input-group input {
+.Raffle .InputGroup input {
   width: 100%;
   padding: 12px;
   border: 2px solid #e0e0e0;
@@ -60,11 +60,11 @@ body {
   transition: border-color 0.2s;
 }
 
-.raffle .input-group input:focus {
+.Raffle .InputGroup input:focus {
   border-color: #3498db;
 }
 
-.raffleWarning {
+.RaffleWarning {
   background-color: rgb(251, 215, 221);
   border-radius: 16px;
   width: 250px;
@@ -77,7 +77,7 @@ body {
   width: 100%;
 }
 
-.raffle button {
+.Raffle button {
   width: 200px;
   padding: 12px;
   background-color: rgb(138, 81, 81);
@@ -90,17 +90,17 @@ body {
   transition: 500ms;
 }
 
-.raffle button:hover:not(:disabled) {
+.Raffle button:hover:not(:disabled) {
   transform: translateY(-8px);
   background-color: rgb(90, 44, 44);
 }
 
-.raffle button:disabled {
+.Raffle button:disabled {
   background-color: #bdc3c7;
   cursor: not-allowed;
 }
 
-.raffle #visor {
+.Raffle #Display {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -108,7 +108,7 @@ body {
   min-height: 48px;
 }
 
-.raffle #visor span {
+.Raffle #Display span {
   min-width: 44px;
   padding: 6px 4px;
   border: 1px solid #ccc;
@@ -116,7 +116,7 @@ body {
   color: #666;
 }
 
-.raffle #visor span.atual {
+.Raffle #Display span.Current {
   min-width: 70px;
   background: #222;
   color: #fff;
@@ -124,13 +124,13 @@ body {
   font-weight: bold;
 }
 
-.raffle .wheel-container {
+.Raffle .WheelContainer {
   position: relative;
   width: 100%;
   max-width: 650px;
 }
 
-.raffle .pointer {
+.Raffle .Pointer {
   position: absolute;
   top: -8px;
   left: 50%;
@@ -142,7 +142,7 @@ body {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-.raffle #roulette {
+.Raffle #Roulette {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -151,7 +151,7 @@ body {
   margin-bottom: 25px;
 }
 
-.raffle .result {
+.Raffle .Result {
   width: 100%;
   max-width: 650px;
   padding: 15px;
@@ -160,7 +160,7 @@ body {
   border-radius: 8px;
 }
 
-.raffle #resultado {
+.Raffle #ResultText {
   min-height: 1.4em;
   color: #2c3e50;
   font-size: 1.8rem;

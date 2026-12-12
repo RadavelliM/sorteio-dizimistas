@@ -28,7 +28,7 @@ input:focus {
   border: 2px solid rgb(42, 24, 24) !important;
 }
 
-.opacity {
+.Opacity {
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 8888;
   width: 100%;

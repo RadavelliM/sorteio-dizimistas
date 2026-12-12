@@ -1,4 +1,4 @@
-.notFound {
+.NotFound {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -9,11 +9,11 @@
   text-align: center;
 }
 
-.notFound h1 {
+.NotFound h1 {
   margin-bottom: 80px;
 }
 
-.notFound a {
+.NotFound a {
   color: white;
   padding: 20px;
   background-color: rgb(138, 81, 81);
@@ -27,7 +27,7 @@
   margin-bottom: 80px;
 }
 
-.actions a:hover {
+.Actions a:hover {
   border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
 }

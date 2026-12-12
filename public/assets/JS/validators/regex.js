@@ -1,9 +1,9 @@
 window.document.addEventListener("input", (e) => {
-  if (e.target.classList.contains("numberForbidden")) {
+  if (e.target.classList.contains("NumberForbidden")) {
     e.target.value = e.target.value.replace(/\D/g, "");
   }
 
-  if (e.target.classList.contains("phone")) {
+  if (e.target.classList.contains("Phone")) {
     const isDeleting = e.inputType && e.inputType.startsWith("delete");
     let digits = e.target.value.replace(/\D/g, "").substring(0, 11);
 

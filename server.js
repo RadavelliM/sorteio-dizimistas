@@ -11,14 +11,14 @@ const dotenv = require("dotenv").config({
 const { setupDatabase } = require("./src/database/database");
 const routes = require("./routes");
 
-const PORT = 4444;
-const SECRET_KEY = process.env.SECRET_KEY;
+const port = 4444;
+const secretKey = process.env.SECRET_KEY;
 
 const app = express();
 
 app.use(
   session({
-    secret: SECRET_KEY,
+    secret: secretKey,
     resave: false,
     saveUninitialized: false,
   }),
@@ -38,7 +38,7 @@ app.use((req, res, next) => {
 });
 
 setupDatabase().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
+  app.listen(port, () => {
+    console.log(`Servidor rodando em http://localhost:${port}`);
   });
 });

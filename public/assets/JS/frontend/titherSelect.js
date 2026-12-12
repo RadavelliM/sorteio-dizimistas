@@ -1,79 +1,67 @@
-const removeSelected = document.querySelector(".removeSelected");
-const insertSelected = document.querySelector(".insertSelected");
-const checkbox = document.querySelectorAll(".select");
-const rowsNumber = document.querySelectorAll(".rowsNumber");
+const removeButton = document.querySelector(".RemoveSelected");
+const insertButton = document.querySelector(".InsertSelected");
+const checkboxes = document.querySelectorAll(".Select");
+const selectedCountLabels = document.querySelectorAll(".RowsNumber");
 
-let entriesChecked = 0;
-let rowsSelected = [];
+let selectedCount = 0;
+let selectedIds = [];
 
 const enableDisableAllButtons = () => {
-  if (entriesChecked > 0) {
-    removeSelected.disabled = false;
-    insertSelected.disabled = false;
+  if (selectedCount > 0) {
+    removeButton.disabled = false;
+    insertButton.disabled = false;
   } else {
-    removeSelected.disabled = true;
-    insertSelected.disabled = true;
+    removeButton.disabled = true;
+    insertButton.disabled = true;
   }
 };
 
 const selectRow = () => {
-  checkbox.forEach((entries) =>
-    entries.addEventListener("click", (e) => {
-      if (entries.checked) {
-        const tr = entries.parentElement.parentElement.setAttribute(
+  checkboxes.forEach((checkbox) =>
+    checkbox.addEventListener("click", () => {
+      if (checkbox.checked) {
+        checkbox.parentElement.parentElement.setAttribute(
           "class",
-          "selected",
+          "Selected",
         );
-        entriesChecked += 1;
+        selectedCount += 1;
       } else {
-        const tr = entries.parentElement.parentElement.removeAttribute(
-          "class",
-          "selected",
-        );
-        entriesChecked -= 1;
+        checkbox.parentElement.parentElement.removeAttribute("class");
+        selectedCount -= 1;
       }
 
-      getAllSelectedRows();
+      getSelectedIds();
       enableDisableAllButtons();
     }),
   );
 };
 
-const getAllSelectedRows = () => {
-  const id = [];
-  const selected = document.querySelectorAll(".selected").forEach((entries) => {
-    const nextNumber = entries.children;
-    const numbers = nextNumber[1].innerHTML;
-    const idNumber = Number(numbers);
-    id.push(idNumber);
-  });
+const getSelectedIds = () => {
+  selectedIds = Array.from(document.querySelectorAll(".Selected")).map(
+    (row) => Number(row.children[1].textContent),
+  );
 
-  rowsSelected = id;
-  appendRowsNumbersSpans();
+  updateSelectedCountLabels();
 };
 
-const appendRowsNumbersSpans = () => {
-  rowsSelected.length >= 1
-    ? rowsNumber.forEach((entries) => {
-        entries.textContent = ` - ${rowsSelected.length}`;
-      })
-    : rowsNumber.forEach((entries) => {
-        entries.textContent = "";
-      });
-};
-
-const sendDeletions = () => {
-  removeSelected.addEventListener("click", (e) => {
-    window.location.href = `/cadastro-geral/editar/excluirvarios/${rowsSelected}`;
+const updateSelectedCountLabels = () => {
+  selectedCountLabels.forEach((label) => {
+    label.textContent = selectedIds.length ? ` - ${selectedIds.length}` : "";
   });
 };
 
-const sendInsertions = () => {
-  insertSelected.addEventListener("click", (e) => {
-    window.location.href = `/cadastro-mensal/cadastrarvarios/${rowsSelected}`;
+const bindBulkDelete = () => {
+  removeButton.addEventListener("click", () => {
+    window.location.href = `/cadastro-geral/editar/excluirvarios/${selectedIds}`;
+  });
+};
+
+const bindBulkRegistration = () => {
+  insertButton.addEventListener("click", () => {
+    window.location.href = `/cadastro-mensal/cadastrarvarios/${selectedIds}`;
   });
 };
 
 selectRow();
-sendDeletions();
-sendInsertions();
+bindBulkDelete();
+bindBulkRegistration();

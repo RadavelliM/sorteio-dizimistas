@@ -1,3 +1,3 @@
-exports.NotFound = (req, res) => {
+exports.notFound = (req, res) => {
   res.render("notFound");
 };

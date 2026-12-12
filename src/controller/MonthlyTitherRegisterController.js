@@ -2,7 +2,7 @@ const { openDb, setupDatabase } = require("../database/database");
 
 const MonthlyTitherRegisterModel = require("../model/MonthlyTitherRegisterModel");
 
-exports.MonthlyRegister = (req, res) => {
+exports.monthlyRegister = (req, res) => {
   res.render("monthlyRegister", {
     messages: {
       success: req.flash("success"),
@@ -11,29 +11,29 @@ exports.MonthlyRegister = (req, res) => {
   });
 };
 
-exports.Cadastrar = async (req, res) => {
+exports.register = async (req, res) => {
   try {
     const { titherId } = req.body;
     const id = Number(titherId);
-    const consultation = await MonthlyTitherRegisterModel.Consultar(id);
-    const monthlyConsultation =
-      await MonthlyTitherRegisterModel.ConsultarMes(id);
+    const tither = await MonthlyTitherRegisterModel.findById(id);
+    const monthlyRegistration =
+      await MonthlyTitherRegisterModel.findMonthlyById(id);
 
-    if (consultation.length < 1) {
+    if (tither.length < 1) {
       req.flash("error", "Nenhum dizimista com esse número foi encontrado");
       return res.redirect("/cadastro-mensal");
     }
 
-    if (monthlyConsultation.length > 0) {
+    if (monthlyRegistration.length > 0) {
       req.flash("error", "Esse dizimista já está participando do sorteio");
       return res.redirect("/cadastro-mensal");
     }
 
-    const Register = new MonthlyTitherRegisterModel(req.body);
-    await Register.Cadastrar();
+    const monthlyTither = new MonthlyTitherRegisterModel(req.body);
+    await monthlyTither.register();
 
-    if (Register.errors.length > 0) {
-      req.flash("error", Register.errors);
+    if (monthlyTither.errors.length > 0) {
+      req.flash("error", monthlyTither.errors);
       return res.redirect("/cadastro-mensal");
     }
 
@@ -44,39 +44,39 @@ exports.Cadastrar = async (req, res) => {
   }
 };
 
-exports.CadastrarVarios = async (req, res) => {
+exports.registerMany = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const arrayid = id.split(",");
+    const ids = id.split(",");
 
-    for (const number of arrayid) {
-      const consultation = await MonthlyTitherRegisterModel.Consultar(number);
-      const monthlyConsultation =
-        await MonthlyTitherRegisterModel.ConsultarMes(number);
+    for (const titherId of ids) {
+      const tither = await MonthlyTitherRegisterModel.findById(titherId);
+      const monthlyRegistration =
+        await MonthlyTitherRegisterModel.findMonthlyById(titherId);
 
-      if (consultation.length < 1) {
+      if (tither.length < 1) {
         req.flash(
           "error",
-          `Nenhum dizimista com o id ${number} foi encontrado`,
+          `Nenhum dizimista com o id ${titherId} foi encontrado`,
         );
         return res.redirect("/cadastro-geral/editar/");
       }
 
-      if (monthlyConsultation.length > 0) {
+      if (monthlyRegistration.length > 0) {
         req.flash(
           "error",
-          `O dizimista ${number} já está participando do sorteio`,
+          `O dizimista ${titherId} já está participando do sorteio`,
         );
         return res.redirect("/cadastro-geral/editar/");
       }
     }
 
-    const Register = new MonthlyTitherRegisterModel(arrayid);
-    await Register.CadastrarVarios();
+    const monthlyTithers = new MonthlyTitherRegisterModel(ids);
+    await monthlyTithers.registerMany();
 
-    if (Register.errors.length > 0) {
-      req.flash("error", Register.errors);
+    if (monthlyTithers.errors.length > 0) {
+      req.flash("error", monthlyTithers.errors);
       return res.redirect("/cadastro-mensal");
     }
 
@@ -87,11 +87,11 @@ exports.CadastrarVarios = async (req, res) => {
   }
 };
 
-exports.GetAll = async (req, res) => {
+exports.getAll = async (req, res) => {
   try {
-    const dizimistas = await MonthlyTitherRegisterModel.GetAll();
+    const tithers = await MonthlyTitherRegisterModel.getAll();
     return res.render("ListAllMonthlyTithers", {
-      dizimistas,
+      tithers,
       messages: {
         success: req.flash("success"),
         error: req.flash("error"),
@@ -102,28 +102,28 @@ exports.GetAll = async (req, res) => {
   }
 };
 
-exports.MonthlyGetById = async (id) => {
+exports.isMonthlyTitherMissing = async (id) => {
   try {
-    const dizimistas = await MonthlyTitherRegisterModel.GetId(id);
-    if (dizimistas.length > 0) return false;
+    const tithers = await MonthlyTitherRegisterModel.getById(id);
+    if (tithers.length > 0) return false;
     return true;
   } catch (e) {
     console.log(e);
   }
 };
 
-exports.MonthlyDelete = async (req, res) => {
+exports.delete = async (req, res) => {
   try {
     const { id } = req.params;
-    const call = await this.MonthlyGetById(id);
+    const isMissing = await this.isMonthlyTitherMissing(id);
 
-    if (call) {
+    if (isMissing) {
       req.flash("error", "Nenhum dizimista com este código foi encontrado");
       return res.redirect("/cadastro-mensal/editar/");
     }
 
-    const dizimista = await MonthlyTitherRegisterModel.Delete(id);
-    if (dizimista) {
+    const wasDeleted = await MonthlyTitherRegisterModel.delete(id);
+    if (wasDeleted) {
       req.flash("success", "Dizimista excluído com sucesso!");
       return res.redirect("/cadastro-mensal/editar");
     }
@@ -135,25 +135,25 @@ exports.MonthlyDelete = async (req, res) => {
   }
 };
 
-exports.DeleteChain = async (req, res) => {
+exports.deleteMany = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const arrayid = id.split(",");
+    const ids = id.split(",");
 
-    for (const number of arrayid) {
-      const call = await this.MonthlyGetById(number);
-      if (call) {
+    for (const titherId of ids) {
+      const isMissing = await this.isMonthlyTitherMissing(titherId);
+      if (isMissing) {
         req.flash(
           "error",
-          `Nenhum dizimista com o código ${number} foi encontrado`,
+          `Nenhum dizimista com o código ${titherId} foi encontrado`,
         );
         return res.redirect("/cadastro-mensal/editar/");
       }
     }
 
-    const dizimista = await MonthlyTitherRegisterModel.DeleteChain(arrayid);
-    if (dizimista) {
+    const wasDeleted = await MonthlyTitherRegisterModel.deleteMany(ids);
+    if (wasDeleted) {
       req.flash("success", "Participantes excluídos com sucesso!");
       return res.redirect("/cadastro-mensal/editar");
     }

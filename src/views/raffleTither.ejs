@@ -16,59 +16,59 @@
 
     <div class="RaffleTither">
 
-            <div class="form">
-                <form action="/sorteio-dizimista" class="formFirst" method="post">
-                    <div class="inputs">
-                        <label for="category">Categoria:</label>
-                        <select name="category" id="category" required class="category">
-                            <option class="categoryOption" value="1" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '1' ? 'selected' : '' %>>Masculino</option>
-                            <option class="categoryOption" value="2" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '2' ? 'selected' : '' %>>Feminino</option>
-                            <option class="categoryOption" value="3" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '3' ? 'selected' : '' %>>Infantil</option>
+            <div class="Form">
+                <form action="/sorteio-dizimista" class="FormFirst" method="post">
+                    <div class="Inputs">
+                        <label for="Category">Categoria:</label>
+                        <select name="category" id="Category" required class="Category">
+                            <option class="CategoryOption" value="1" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '1' ? 'selected' : '' %>>Masculino</option>
+                            <option class="CategoryOption" value="2" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '2' ? 'selected' : '' %>>Feminino</option>
+                            <option class="CategoryOption" value="3" <%= typeof selectedCategory !== 'undefined' && selectedCategory === '3' ? 'selected' : '' %>>Infantil</option>
                         </select>
     
-                        <input type="submit" value="Buscar" class="submit">
+                        <input type="submit" value="Buscar" class="Submit">
                     </div>
                 </form>
             </div>
     
-            <div class="monthlyRegister">   
+            <div class="MonthlyRegister">
     
-                <% if (typeof dizimistas !== 'undefined' && dizimistas) { %>
+                <% if (typeof tithers !== 'undefined' && tithers) { %>
                 
-                    <% if (dizimistas.length >= 2) { %>
+                    <% if (tithers.length >= 2) { %>
     
-                        <div class="category">
-                            <h2>Categoria selecionada: <span class="raffleCategory"></span> </h2>
+                        <div class="Category">
+                            <h2>Categoria selecionada: <span class="RaffleCategory"></span> </h2>
                         </div>
     
-                        <div class="spin-action-container">
-                            <button id="buttonSpin">Girar Roleta de Dizimistas!</button>
+                        <div class="SpinActionContainer">
+                            <button id="ButtonSpin">Girar Roleta de Dizimistas!</button>
                         </div>
     
-                        <div id="visor"></div>
+                        <div id="Display"></div>
 
-                        <div class="wheel-container">
-                            <div class="pointer"></div>
-                            <canvas id="wheelCanvas"></canvas>
+                        <div class="WheelContainer">
+                            <div class="Pointer"></div>
+                            <canvas id="WheelCanvas"></canvas>
                         </div>
     
-                        <div id="resultModal" class="result">
+                        <div id="ResultModal" class="Result">
                             <span>Dizimista Sorteado:</span>
-                            <h1 id="winnerName">-</h1>
+                            <h1 id="WinnerName">-</h1>
                         </div>
     
-                        <div class="form">
-                            <form action="/dizimistas-sorteados/" class="formSecond" method="post">
-                                <div class="inputs">
-                                    <label for="titherPresent">Dizimista Presente?: <span class="requiredField">*</span> </label>
-                                    <select name="titherPresent" id="present" required>
+                        <div class="Form">
+                            <form action="/dizimistas-sorteados/" class="FormSecond" method="post">
+                                <div class="Inputs">
+                                    <label for="TitherPresent">Dizimista Presente?: <span class="RequiredField">*</span> </label>
+                                    <select name="titherPresent" id="Present" required>
                                         <option value="1">Sim</option>
                                         <option value="0">Não</option>
                                     </select>
 
-                                    <input type="number" value="" name="id" id="invisible">
+                                    <input type="number" value="" name="id" id="Invisible">
                 
-                                    <input type="submit" value="Confirmar" class="submit" id="confirmSubmit" disabled>
+                                    <input type="submit" value="Confirmar" class="Submit" id="ConfirmSubmit" disabled>
                                 </div>
                             </form>
                         </div>
@@ -76,9 +76,9 @@
     
                     <% } else { %>
     
-                        <div class="listAllRegisterWarning">
+                        <div class="ListAllRegisterWarning">
                             <h1>Não há dizimistas suficientes desta categoria para realizar este sorteio</h1>
-                            <h2 class="registerNewTitherAdvice">Para cadastrar dizimistas ou participantes, selecione um dos botões abaixo:</h2>
+                            <h2 class="RegisterNewTitherAdvice">Para cadastrar dizimistas ou participantes, selecione um dos botões abaixo:</h2>
                             <a href="/cadastro-geral">Cadastrar Dizimistas</a>
                             <a href="/cadastro-mensal">Cadastrar Participantes</a>
                         </div>
@@ -90,13 +90,13 @@
             </div>
 
                 <% if (messages.success && messages.success.length > 0) { %>
-                    <div class="successMessage">
+                    <div class="SuccessMessage">
                         <%= messages.success %>
                     </div>
                 <% } %>
 
                 <% if (messages.error && messages.error.length > 0) { %>
-                    <div class="errorMessage">
+                    <div class="ErrorMessage">
                         <% messages.error.forEach(err => { %>
                             <p style="margin: 0;"><%= err %></p>
                         <% }) %>
@@ -110,138 +110,155 @@
 <script>
 (() => {
 
-  const tithers = <%- JSON.stringify((typeof dizimistas !== 'undefined' && dizimistas ? dizimistas : []).map(d => ({
-    dizimista_id: d.dizimista_id,
-    dizimista_nome: d.dizimista_nome,
-    dizimista_categoria: d.dizimista_categoria
+  const tithers = <%- JSON.stringify((typeof tithers !== 'undefined' && tithers ? tithers : []).map(tither => ({
+    dizimista_id: tither.dizimista_id,
+    dizimista_nome: tither.dizimista_nome,
+    dizimista_categoria: tither.dizimista_categoria
   }))).replace(/</g, '\\u003c') %>;
 
-  const canvas = document.getElementById('wheelCanvas');
-  if (!canvas || tithers.length < 2) return;
+  const wheelCanvas = document.getElementById('WheelCanvas');
+  if (!wheelCanvas || tithers.length < 2) return;
 
-  const COLORS = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71'];
-  const MAX_SLICES = 180;
-  const MAX_NAMES = 100;
-  const FULL_TURN = Math.PI * 2;
+  const colors = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71'];
+  const maxSlices = 180;
+  const maxNames = 100;
+  const fullTurn = Math.PI * 2;
 
-  const ctx = canvas.getContext('2d');
-  const button = document.getElementById('buttonSpin');
-  const display = document.getElementById('visor');
-  const winnerName = document.getElementById('winnerName');
-  const idField = document.getElementById('invisible');
-  const confirmButton = document.getElementById('confirmSubmit');
-  const total = tithers.length;
+  const context = wheelCanvas.getContext('2d');
+  const spinButton = document.getElementById('ButtonSpin');
+  const numberDisplay = document.getElementById('Display');
+  const winnerDisplay = document.getElementById('WinnerName');
+  const winnerIdInput = document.getElementById('Invisible');
+  const confirmButton = document.getElementById('ConfirmSubmit');
+  const titherCount = tithers.length;
 
   let rotation = 0;
 
-  document.querySelector('.raffleCategory').textContent = tithers[0].dizimista_categoria;
+  document.querySelector('.RaffleCategory').textContent = tithers[0].dizimista_categoria;
 
-  const getLabel = (d) => `${d.dizimista_id} - ${d.dizimista_nome}`;
+  const getLabel = (tither) =>
+    `${tither.dizimista_id} - ${tither.dizimista_nome}`;
 
-  function getSliceColor(i, count) {
-    if (i === count - 1 && i % COLORS.length === 0) return COLORS[1];
-    return COLORS[i % COLORS.length];
+  function getSliceColor(sliceIndex, sliceCount) {
+    if (sliceIndex === sliceCount - 1 && sliceIndex % colors.length === 0) {
+      return colors[1];
+    }
+    return colors[sliceIndex % colors.length];
   }
 
   function truncate(text, maxWidth) {
-    if (ctx.measureText(text).width <= maxWidth) return text;
-    while (text.length > 1 && ctx.measureText(text + '…').width > maxWidth) {
+    if (context.measureText(text).width <= maxWidth) return text;
+    while (text.length > 1 && context.measureText(text + '…').width > maxWidth) {
       text = text.slice(0, -1);
     }
     return text + '…';
   }
 
   function draw() {
-    const size = canvas.clientWidth;
-    const scale = window.devicePixelRatio || 1;
-    canvas.width = canvas.height = Math.round(size * scale);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const canvasSize = wheelCanvas.clientWidth;
+    const pixelScale = window.devicePixelRatio || 1;
+    wheelCanvas.width = wheelCanvas.height = Math.round(canvasSize * pixelScale);
+    context.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
 
-    const center = size / 2;
-    const radius = center - 4;
-    const slices = Math.min(total, MAX_SLICES);
-    const angle = FULL_TURN / slices;
+    const wheelCenter = canvasSize / 2;
+    const wheelRadius = wheelCenter - 4;
+    const sliceCount = Math.min(titherCount, maxSlices);
+    const sliceAngle = fullTurn / sliceCount;
 
-    ctx.translate(center, center);
-    ctx.rotate(rotation - Math.PI / 2);
+    context.translate(wheelCenter, wheelCenter);
+    context.rotate(rotation - Math.PI / 2);
 
-    for (let i = 0; i < slices; i++) {
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.arc(0, 0, radius, i * angle, (i + 1) * angle);
-      ctx.closePath();
-      ctx.fillStyle = getSliceColor(i, slices);
-      ctx.fill();
+    for (let sliceIndex = 0; sliceIndex < sliceCount; sliceIndex++) {
+      context.beginPath();
+      context.moveTo(0, 0);
+      context.arc(
+        0,
+        0,
+        wheelRadius,
+        sliceIndex * sliceAngle,
+        (sliceIndex + 1) * sliceAngle,
+      );
+      context.closePath();
+      context.fillStyle = getSliceColor(sliceIndex, sliceCount);
+      context.fill();
     }
 
-    if (total <= MAX_NAMES) {
-      const fontSize = Math.max(8, Math.min(18, radius * angle * 0.6));
-      ctx.font = `bold ${fontSize}px sans-serif`;
-      ctx.fillStyle = '#111';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      tithers.forEach((d, i) => {
-        ctx.save();
-        ctx.rotate((i + 0.5) * angle);
-        ctx.fillText(truncate(getLabel(d), radius * 0.8 - 30), radius - 26, 0);
-        ctx.restore();
+    if (titherCount <= maxNames) {
+      const fontSize = Math.max(8, Math.min(18, wheelRadius * sliceAngle * 0.6));
+      context.font = `bold ${fontSize}px sans-serif`;
+      context.fillStyle = '#111';
+      context.textAlign = 'right';
+      context.textBaseline = 'middle';
+      tithers.forEach((tither, index) => {
+        context.save();
+        context.rotate((index + 0.5) * sliceAngle);
+        context.fillText(
+          truncate(getLabel(tither), wheelRadius * 0.8 - 30),
+          wheelRadius - 26,
+          0,
+        );
+        context.restore();
       });
     }
 
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.1, 0, FULL_TURN);
-    ctx.fillStyle = '#fff';
-    ctx.fill();
+    context.beginPath();
+    context.arc(0, 0, wheelRadius * 0.1, 0, fullTurn);
+    context.fillStyle = '#fff';
+    context.fill();
 
     updateDisplay();
   }
 
   function getIndexAtPointer() {
-    const a = ((-rotation % FULL_TURN) + FULL_TURN) % FULL_TURN;
-    return Math.floor(a / FULL_TURN * total) % total;
+    const pointerAngle = ((-rotation % fullTurn) + fullTurn) % fullTurn;
+    return Math.floor((pointerAngle / fullTurn) * titherCount) % titherCount;
   }
 
   function updateDisplay() {
-    display.textContent = '';
+    numberDisplay.textContent = '';
     const current = getIndexAtPointer();
-    const neighbors = total >= 5 ? 2 : 0;
-    for (let d = -neighbors; d <= neighbors; d++) {
-      const tither = tithers[(current + d + total) % total];
-      const item = document.createElement('span');
-      item.textContent = d === 0 ? getLabel(tither) : tither.dizimista_id;
-      if (d === 0) item.className = 'atual';
-      display.appendChild(item);
+    const neighborCount = titherCount >= 5 ? 2 : 0;
+    for (let offset = -neighborCount; offset <= neighborCount; offset++) {
+      const currentTither =
+        tithers[(current + offset + titherCount) % titherCount];
+      const displayItem = document.createElement('span');
+      displayItem.textContent =
+        offset === 0 ? getLabel(currentTither) : currentTither.dizimista_id;
+      if (offset === 0) displayItem.className = 'Current';
+      numberDisplay.appendChild(displayItem);
     }
   }
 
-  function getRandomInt(n) {
-    const limit = Math.floor(2 ** 32 / n) * n;
+  function getRandomInt(maximum) {
+    const limit = Math.floor(2 ** 32 / maximum) * maximum;
     const buffer = new Uint32Array(1);
     do { crypto.getRandomValues(buffer); } while (buffer[0] >= limit);
-    return buffer[0] % n;
+    return buffer[0] % maximum;
   }
 
-  button.addEventListener('click', () => {
-    button.disabled = true;
+  spinButton.addEventListener('click', () => {
+    spinButton.disabled = true;
     confirmButton.disabled = true;
-    winnerName.textContent = 'Girando';
+    winnerDisplay.textContent = 'Girando';
 
-    const winner = getRandomInt(total);
-    const target = FULL_TURN - (winner + 0.5) / total * FULL_TURN;
-    const start = rotation % FULL_TURN;
-    const end = target + FULL_TURN * 6;
+    const winningIndex = getRandomInt(titherCount);
+    const targetRotation =
+      fullTurn - ((winningIndex + 0.5) / titherCount) * fullTurn;
+    const initialRotation = rotation % fullTurn;
+    const finalRotation = targetRotation + fullTurn * 6;
     const duration = 5000;
     const startTime = performance.now();
 
-    function animateFrame(now) {
-      const t = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 4);
-      rotation = start + (end - start) * eased;
+    function animateFrame(currentTime) {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 4);
+      rotation =
+        initialRotation + (finalRotation - initialRotation) * easedProgress;
       draw();
-      if (t < 1) return requestAnimationFrame(animateFrame);
+      if (progress < 1) return requestAnimationFrame(animateFrame);
 
-      winnerName.textContent = getLabel(tithers[winner]);
-      idField.value = tithers[winner].dizimista_id;
+      winnerDisplay.textContent = getLabel(tithers[winningIndex]);
+      winnerIdInput.value = tithers[winningIndex].dizimista_id;
       confirmButton.disabled = false;
     }
     requestAnimationFrame(animateFrame);

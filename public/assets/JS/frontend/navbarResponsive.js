@@ -1,85 +1,85 @@
-const navbarIconRedirectHome = () => {
-  const churchImage = document
-    .querySelector(".churchImage")
+const redirectHomeOnLogoClick = () => {
+  const logo = document
+    .querySelector(".ChurchImage")
     .addEventListener("click", (e) => {
       window.location.href = "/";
     });
 };
 
-const openNavBar = () => {
-  const closeNavbarOnClick = window.addEventListener("click", (e) => {
+const openNavbar = () => {
+  window.addEventListener("click", (e) => {
     if (
-      e.target.classList.contains("menuButton") ||
-      e.target.classList.contains("line")
+      e.target.classList.contains("MenuButton") ||
+      e.target.classList.contains("Line")
     ) {
-      const getMenu = (document.querySelector(".sidenav").style.width =
+      const menuWidth = (document.querySelector(".SideNav").style.width =
         "250px");
 
-      createOpacity();
+      createOpacityLayer();
     }
   });
 };
 
-const createOpacity = () => {
+const createOpacityLayer = () => {
   const body = document.body;
   const bodyStyle = window.getComputedStyle(body);
   const height = bodyStyle.height;
   const layer = document.createElement("div");
-  layer.setAttribute("class", "opacity");
+  layer.setAttribute("class", "Opacity");
   layer.style.height = height;
   document.body.appendChild(layer);
   body.style.overflow = "hidden";
 };
 
-const removeOpacity = () => {
-  const opacity = document.querySelector(".opacity");
-  opacity.remove();
+const removeOpacityLayer = () => {
+  const overlay = document.querySelector(".Opacity");
+  overlay.remove();
   const body = document.body;
   body.style.overflow = "scroll";
 };
 
-const closeNavBar = () => {
-  const closebtn = document
-    .querySelector(".closebutton")
+const closeNavbar = () => {
+  const closeButton = document
+    .querySelector(".CloseButton")
     .addEventListener("click", (e) => {
-      const getMenu = (document.querySelector(".sidenav").style.width = "0px");
+      const menuWidth = (document.querySelector(".SideNav").style.width = "0px");
 
-      removeOpacity();
+      removeOpacityLayer();
     });
 };
 
-const closeNavBarOnResize = () => {
-  const checkResizeNavbarOpen = window.addEventListener("resize", (e) => {
-    const getMenu = document.querySelector(".sidenav");
-    const getStyle = window.getComputedStyle(getMenu);
+const closeNavbarOnResize = () => {
+  window.addEventListener("resize", (e) => {
+    const menu = document.querySelector(".SideNav");
+    const computedStyle = window.getComputedStyle(menu);
 
-    if (getStyle.width > "0") {
-      getMenu.style.width = "0px";
-      removeOpacity();
+    if (computedStyle.width > "0") {
+      menu.style.width = "0px";
+      removeOpacityLayer();
     }
   });
 };
 
 const closeNavbarOnClickOutside = () => {
-  const closeNavbarOnClick = window.addEventListener("click", (e) => {
+  window.addEventListener("click", (e) => {
     if (
-      !e.target.classList.contains("sidenav") &&
-      !e.target.classList.contains("menuButton") &&
-      !e.target.classList.contains("line")
+      !e.target.classList.contains("SideNav") &&
+      !e.target.classList.contains("MenuButton") &&
+      !e.target.classList.contains("Line")
     ) {
-      const getMenu = document.querySelector(".sidenav");
-      const getStyle = window.getComputedStyle(getMenu);
+      const menu = document.querySelector(".SideNav");
+      const computedStyle = window.getComputedStyle(menu);
 
-      if (getStyle.width > "0") {
-        getMenu.style.width = "0px";
-        removeOpacity();
+      if (computedStyle.width > "0") {
+        menu.style.width = "0px";
+        removeOpacityLayer();
       }
     }
   });
 };
 
-navbarIconRedirectHome();
-openNavBar();
-closeNavBar();
-closeNavBarOnResize();
+redirectHomeOnLogoClick();
+openNavbar();
+closeNavbar();
+closeNavbarOnResize();
 closeNavbarOnClickOutside();

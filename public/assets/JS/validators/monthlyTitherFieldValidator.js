@@ -1,7 +1,7 @@
-const code = document.querySelector(".code");
+const code = document.querySelector(".Code");
 
-const formSubmit = document.querySelector(".formSubmit");
-const submit = document.querySelector(".submit");
+const formSubmit = document.querySelector(".FormSubmit");
+const submit = document.querySelector(".Submit");
 
 class Validator {
   constructor() {
@@ -11,18 +11,18 @@ class Validator {
     this.regexNumber = /^\d+$/;
   }
 
-  Validate() {
+  validate() {
     if (!this.code) {
-      this.CreateFieldErrorMessage(code, "O código é obrigatório!");
+      this.createFieldErrorMessage(code, "O código é obrigatório!");
     } else if (!this.regexNumber.test(this.code) || Number(this.code) < 1) {
-      this.CreateFieldErrorMessage(
+      this.createFieldErrorMessage(
         code,
         "O código deve ser um número inteiro maior que zero!",
       );
     }
   }
 
-  CreateFieldErrorMessage(field, message) {
+  createFieldErrorMessage(field, message) {
     const element = document.createElement("p");
     element.innerHTML = message;
     element.setAttribute("class", "ErrorMessageFrontendValidator");
@@ -31,14 +31,14 @@ class Validator {
     this.errors++;
   }
 
-  CleanAllPreviousErrorMessages() {
+  clearPreviousErrorMessages() {
     const element = document.querySelectorAll(".ErrorMessageFrontendValidator");
     element.forEach((entry) => {
       entry.remove();
     });
   }
 
-  Submit() {
+  submit() {
     if (this.errors !== 0) return;
     formSubmit.submit();
   }
@@ -47,7 +47,7 @@ class Validator {
 submit.addEventListener("click", (e) => {
   e.preventDefault();
   const validator = new Validator();
-  validator.CleanAllPreviousErrorMessages();
-  validator.Validate();
-  validator.Submit();
+  validator.clearPreviousErrorMessages();
+  validator.validate();
+  validator.submit();
 });

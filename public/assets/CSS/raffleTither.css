@@ -19,7 +19,7 @@ body {
   background-color: white;
 }
 
-.form {
+.Form {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,7 +27,7 @@ body {
   font-size: 25px;
 }
 
-.inputs {
+.Inputs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -35,8 +35,8 @@ body {
   column-gap: 20px;
 }
 
-.inputs input,
-.inputs select {
+.Inputs input,
+.Inputs select {
   width: 250px;
   max-width: 100%;
   height: 30px;
@@ -45,28 +45,28 @@ body {
   margin-bottom: 20px;
 }
 
-.inputs select,
-.submit {
+.Inputs select,
+.Submit {
   cursor: pointer;
 }
 
-.inputs input {
+.Inputs input {
   transition: 400ms;
 }
 
-.inputs input:hover {
+.Inputs input:hover {
   background-color: rgb(191, 190, 190);
 }
 
-#invisible {
+#Invisible {
   display: none;
 }
 
-#confirmSubmit:disabled {
+#ConfirmSubmit:disabled {
   cursor: not-allowed;
 }
 
-#confirmSubmit:disabled:hover {
+#ConfirmSubmit:disabled:hover {
   background-color: white;
 }
 
@@ -74,20 +74,20 @@ select option {
   text-align: center;
 }
 
-.monthlyRegister {
+.MonthlyRegister {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
 }
 
-.category {
+.Category {
   text-align: center;
   margin-top: 20px;
   margin-bottom: 20px;
 }
 
-.listAllRegisterWarning {
+.ListAllRegisterWarning {
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -97,18 +97,18 @@ select option {
   text-align: center;
 }
 
-.listAllRegisterWarning a:hover {
+.ListAllRegisterWarning a:hover {
   transform: translateY(-8px);
   border: 2px solid rgb(40, 20, 20);
   background-color: rgb(90, 44, 44);
 }
 
-.spin-action-container {
+.SpinActionContainer {
   text-align: center;
   margin-bottom: 20px;
 }
 
-button#buttonSpin {
+button#ButtonSpin {
   padding: 12px 24px;
   background-color: rgb(138, 81, 81);
   border: 2px solid rgb(80, 44, 44) !important;
@@ -120,18 +120,18 @@ button#buttonSpin {
   transition: 500ms;
 }
 
-button#buttonSpin:hover:not(:disabled) {
+button#ButtonSpin:hover:not(:disabled) {
   transform: translateY(-8px);
   background-color: rgb(90, 44, 44);
 }
 
-button#buttonSpin:disabled {
+button#ButtonSpin:disabled {
   background-color: #bdc3c7;
   cursor: not-allowed;
 }
 
 /* Visor */
-#visor {
+#Display {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -142,7 +142,7 @@ button#buttonSpin:disabled {
   margin-bottom: 16px;
 }
 
-#visor span {
+#Display span {
   box-sizing: border-box;
   flex-shrink: 0;
   min-width: 44px;
@@ -153,7 +153,7 @@ button#buttonSpin:disabled {
   text-align: center;
 }
 
-#visor span.atual {
+#Display span.Current {
   flex-shrink: 1;
   min-width: 0;
   padding: 8px 12px;
@@ -165,13 +165,13 @@ button#buttonSpin:disabled {
 }
 
 /* Roleta: sempre quadrada e responsiva */
-.wheel-container {
+.WheelContainer {
   position: relative;
   width: 100%;
   max-width: 650px;
 }
 
-.pointer {
+.Pointer {
   position: absolute;
   top: -8px;
   left: 50%;
@@ -183,7 +183,7 @@ button#buttonSpin:disabled {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-#wheelCanvas {
+#WheelCanvas {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -191,7 +191,7 @@ button#buttonSpin:disabled {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.result {
+.Result {
   box-sizing: border-box;
   width: 100%;
   max-width: 650px;
@@ -203,14 +203,14 @@ button#buttonSpin:disabled {
   text-align: center;
 }
 
-.result span {
+.Result span {
   font-size: 0.85rem;
   color: #7f8c8d;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-.result h1 {
+.Result h1 {
   margin: 4px 0 0;
   color: #2c3e50;
   font-size: 1.8rem;
@@ -228,22 +228,22 @@ button#buttonSpin:disabled {
   text-align: center;
 }
 
-.listAllRegisterWarning {
+.ListAllRegisterWarning {
   display: grid;
   place-self: center;
 }
 
-.listAllRegisterWarning h1 {
+.ListAllRegisterWarning h1 {
   margin-top: 80px;
   color: rgb(147, 179, 189);
   margin-bottom: 40px;
 }
 
-.registerNewTitherAdvice {
+.RegisterNewTitherAdvice {
   text-align: center;
 }
 
-.listAllRegisterWarning a {
+.ListAllRegisterWarning a {
   margin-top: 80px;
   color: white;
   padding: 20px;
@@ -255,7 +255,7 @@ button#buttonSpin:disabled {
   place-self: center;
 }
 
-.successMessage {
+.SuccessMessage {
   background-color: #d4edda;
   color: #155724;
   padding: 10px;
@@ -268,7 +268,7 @@ button#buttonSpin:disabled {
   place-self: center;
 }
 
-.errorMessage {
+.ErrorMessage {
   background-color: #f8d7da;
   color: #721c24;
   padding: 10px;

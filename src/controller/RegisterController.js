@@ -1,6 +1,6 @@
 const TitherModel = require("../model/RegisterModel");
 
-exports.Register = async (req, res) => {
+exports.register = async (req, res) => {
     res.render("register", {
         messages: {
             success: req.flash("success"),
@@ -9,10 +9,10 @@ exports.Register = async (req, res) => {
     });
 };
 
-exports.GetId = async (id) => {
+exports.isIdMissing = async (id) => {
     try {
-        const dizimistas = await TitherModel.getByID(id);
-        if (dizimistas.length > 0) return false;
+        const tithers = await TitherModel.getById(id);
+        if (tithers.length > 0) return false;
         return true;
     } catch (e) {
         console.log(e);
@@ -20,33 +20,33 @@ exports.GetId = async (id) => {
     }
 };
 
-exports.CheckId = async (id) => {
+exports.findById = async (id) => {
     try {
-        const dizimistas = await TitherModel.getByID(id);
-        return dizimistas;
+        const tithers = await TitherModel.getById(id);
+        return tithers;
     } catch (e) {
         console.log(e);
         res.status(500).send("Erro ao carregar lista.");
     }
 };
 
-exports.CheckCellphone = async (cellphone) => {
+exports.findByPhone = async (phone) => {
     try {
-        const dizimistas = await TitherModel.getByCellPhone(cellphone);
-        return dizimistas;
+        const tithers = await TitherModel.getByPhone(phone);
+        return tithers;
     } catch (e) {
         console.log(e);
         res.status(500).send("Erro ao carregar lista.");
     }
 };
 
-exports.Edit = async (req, res) => {
+exports.edit = async (req, res) => {
     try {
         const { id, cellphone } = req.query;
 
-        const dizimistas = await TitherModel.getByIdAndCellphone(id, cellphone);
+        const tithers = await TitherModel.getByIdAndPhone(id, cellphone);
         res.render("updateTither", {
-            dizimistas,
+            tithers,
             messages: {
                 success: req.flash("success"),
                 error: req.flash("error"),
@@ -60,12 +60,12 @@ exports.Edit = async (req, res) => {
 
 // CRUD
 
-exports.Cadastrar = async (req, res) => {
+exports.create = async (req, res) => {
     try {
         const { code } = req.body;
-        const call = await this.GetId(code);
+        const isMissing = await this.isIdMissing(code);
 
-        if (!call) {
+        if (!isMissing) {
             req.flash(
                 "error",
                 "Já existe um dizimista com esse código cadastrado",
@@ -73,9 +73,9 @@ exports.Cadastrar = async (req, res) => {
             return res.redirect("/cadastro-geral");
         }
 
-        const callCellphone = await this.CheckCellphone(req.body.phone);
+        const existingTithers = await this.findByPhone(req.body.phone);
 
-        if (callCellphone.length > 0) {
+        if (existingTithers.length > 0) {
             req.flash(
                 "error",
                 "Um dizimista com este telefone já está cadastrado.",
@@ -83,11 +83,11 @@ exports.Cadastrar = async (req, res) => {
             return res.redirect("/cadastro-geral/");
         }
 
-        const dizimista = new TitherModel(req.body);
-        await dizimista.cadastrar();
+        const tither = new TitherModel(req.body);
+        await tither.register();
 
-        if (dizimista.errors.length > 0) {
-            req.flash("error", dizimista.errors);
+        if (tither.errors.length > 0) {
+            req.flash("error", tither.errors);
             return res.redirect("/cadastro-geral");
         }
 
@@ -100,11 +100,11 @@ exports.Cadastrar = async (req, res) => {
     }
 };
 
-exports.GetAll = async (req, res) => {
+exports.getAll = async (req, res) => {
     try {
-        const dizimistas = await TitherModel.buscarTodos();
+        const tithers = await TitherModel.findAll();
         return res.render("listAll", {
-            dizimistas,
+            tithers,
             messages: {
                 success: req.flash("success"),
                 error: req.flash("error"),
@@ -116,20 +116,20 @@ exports.GetAll = async (req, res) => {
     }
 };
 
-exports.Update = async (req, res) => {
+exports.update = async (req, res) => {
     try {
         const { id, cellphone } = req.query;
         const { code, phone } = req.body;
 
-        const callId = await this.GetId(id);
-        if (callId) {
+        const isMissing = await this.isIdMissing(id);
+        if (isMissing) {
             req.flash("error", "Nenhum dizimista com este id foi encontrado");
             return res.redirect("/cadastro-geral/editar/");
         }
 
-        const checkId = await this.CheckId(code);
-        if (checkId.length > 0) {
-            if (checkId[0].dizimista_telefone == cellphone) {
+        const matchingTithers = await this.findById(code);
+        if (matchingTithers.length > 0) {
+            if (matchingTithers[0].dizimista_telefone == cellphone) {
             } else {
                 req.flash(
                     "error",
@@ -141,10 +141,10 @@ exports.Update = async (req, res) => {
             }
         }
 
-        const callCellphone = await this.CheckCellphone(phone);
+        const matchingPhones = await this.findByPhone(phone);
 
-        if (callCellphone.length > 0) {
-            if (callCellphone[0].dizimista_id == id) {
+        if (matchingPhones.length > 0) {
+            if (matchingPhones[0].dizimista_id == id) {
             } else {
                 req.flash(
                     "error",
@@ -156,10 +156,10 @@ exports.Update = async (req, res) => {
             }
         }
 
-        const dizimista = new TitherModel(req.body);
-        await dizimista.Update(id);
-        if (dizimista.errors.length > 0) {
-            req.flash("error", dizimista.errors);
+        const tither = new TitherModel(req.body);
+        await tither.update(id);
+        if (tither.errors.length > 0) {
+            req.flash("error", tither.errors);
             return res.redirect(`/cadastro-geral/editar/${id}`);
         }
 
@@ -171,18 +171,18 @@ exports.Update = async (req, res) => {
     }
 };
 
-exports.Delete = async (req, res) => {
+exports.delete = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const call = await this.GetId(id);
-        if (call) {
+        const isMissing = await this.isIdMissing(id);
+        if (isMissing) {
             req.flash("error", "Nenhum dizimista com este id foi encontrado");
             return res.redirect("/cadastro-geral/editar/");
         }
 
-        const sucesso = await TitherModel.deletar(id);
-        if (!sucesso) {
+        const wasDeleted = await TitherModel.delete(id);
+        if (!wasDeleted) {
             req.flash("error", "Não foi possível excluir o registro.");
             return res.redirect("/cadastro-geral/editar/");
         }
@@ -196,22 +196,22 @@ exports.Delete = async (req, res) => {
     }
 };
 
-exports.DeleteChain = async (req, res) => {
+exports.deleteMany = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const arrayid = id.split(",");
+        const ids = id.split(",");
 
-        for (const number of arrayid) {
-            const call = await this.GetId(number);
-            if (call) {
-                req.flash("error", `O id ${number} não foi encontrado`);
+        for (const currentId of ids) {
+            const isMissing = await this.isIdMissing(currentId);
+            if (isMissing) {
+                req.flash("error", `O id ${currentId} não foi encontrado`);
                 return res.redirect("/cadastro-geral/editar/");
             }
         }
 
-        const sucesso = await TitherModel.deleteChain(arrayid);
-        if (!sucesso) {
+        const wasDeleted = await TitherModel.deleteMany(ids);
+        if (!wasDeleted) {
             req.flash("error", "Não foi possível excluir o registro.");
             return res.redirect("/cadastro-geral/editar/");
         }
