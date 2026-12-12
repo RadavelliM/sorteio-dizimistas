@@ -80,7 +80,7 @@
                                             <a href="/cadastro-geral/editar/infos?id=<%= dizimista.dizimista_id %>&cellphone=<%= dizimista.dizimista_telefone %>">
                                                 <img class="image edit" src="/assets/IMAGES/edit.svg" alt="Editar">
                                             </a>
-                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
+                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" data-confirm-url="/cadastro-geral/editar/excluir/<%= dizimista.dizimista_id %>" href="#">
                                                 <img data-id="<%= dizimista.dizimista_id %>" class="image remove" src="/assets/IMAGES/delete.svg" alt="Excluir">
                                             </a>
                                         </td>
@@ -112,10 +112,12 @@
         </div>
 
     </div>
+
+        <%- include('common/confirmationModal') %>
     
         <%- include('common/footer') %>
 
-    <script src="/assets/JS/validators/confirmExclusionGeneralTither.js"></script>
+    <script src="/assets/JS/frontend/confirmationModal.js"></script>
     <script src="/assets/JS/frontend/titherSelect.js"></script>
 
 </body>

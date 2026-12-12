@@ -62,10 +62,17 @@ const appendRowsNumbersSpans = () => {
 };
 
 const sendDeletions = () => {
-    removeSelected.addEventListener("click", (e) => {
+    const message =
+        rowsSelected.length > 1
+            ? `Tem certeza que deseja excluir ${rowsSelected.length} registros selecionados?`
+            : `Tem certeza que deseja excluir 1 registro selecionado?`;
+    window.confirmOperation(message, () => {
         window.location.href = `/cadastro-mensal/editar/excluirvarios/${rowsSelected}`;
     });
 };
 
 selectRow();
-sendDeletions();
+
+removeSelected.addEventListener("click", (e) => {
+    sendDeletions();
+});

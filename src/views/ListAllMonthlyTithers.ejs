@@ -68,7 +68,7 @@
                                         <td> <%= dizimista.dizimista_telefone %> </td>
                                         <td> <%= dizimista.categoria_nome %> </td>
                                         <td>
-                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" href="#">
+                                            <a class="delete" data-id="<%= dizimista.dizimista_id %>" data-confirm-url="/cadastro-mensal/editar/excluir/<%= dizimista.dizimista_id %>" href="#">
                                                 <img data-id="<%= dizimista.dizimista_id %>" class="image remove" src="/assets/IMAGES/delete.svg" alt="">
                                             </a>
                                         </td>
@@ -100,9 +100,11 @@
 
     </div>
 
+        <%- include('common/confirmationModal') %>
+
         <%- include('common/footer') %>
 
-    <script src="/assets/JS/validators/conrfirmExclusionMonthlyTither.js"></script>
+    <script src="/assets/JS/frontend/confirmationModal.js"></script>
     <script src="/assets/JS/frontend/monthlySelect.js"></script>
 
 </body>

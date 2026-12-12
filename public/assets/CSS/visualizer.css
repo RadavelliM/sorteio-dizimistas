@@ -1,250 +1,310 @@
 :root {
-  --green-background-color-normal: rgb(0, 168, 0);
-  --green-background-color-hover: rgb(0, 128, 0);
-  --red-background-color-normal: rgb(211, 0, 0);
-  --red-background-color-hover: rgb(142, 0, 0);
+    --green-background-color-normal: rgb(0, 168, 0);
+    --green-background-color-hover: rgb(0, 128, 0);
+    --red-background-color-normal: rgb(211, 0, 0);
+    --red-background-color-hover: rgb(142, 0, 0);
 }
 
 .visualizerArea {
-  margin-top: 40px;
+    margin-top: 40px;
 }
 
 .visualizerInfos {
-  margin-bottom: 40px;
-  text-align: center;
+    margin-bottom: 40px;
+    text-align: center;
 }
 
 .listAllRegisterWarning {
-  display: grid;
-  place-self: center;
+    display: grid;
+    place-self: center;
 }
 
 .listAllRegisterWarning h1 {
-  margin-top: 80px;
-  color: rgb(147, 179, 189);
-  margin-bottom: 40px;
+    margin-top: 80px;
+    color: rgb(147, 179, 189);
+    margin-bottom: 40px;
 }
 
 .registerNewTitherAdvice {
-  text-align: center;
+    text-align: center;
 }
 
 .listAllRegisterWarning a {
-  margin-top: 80px;
-  color: white;
-  padding: 20px;
-  background-color: rgb(138, 81, 81);
-  border-radius: 20px;
-  border: 2px solid rgb(80, 44, 44);
+    margin-top: 80px;
+    color: white;
+    padding: 20px;
+    background-color: rgb(138, 81, 81);
+    border-radius: 20px;
+    border: 2px solid rgb(80, 44, 44);
 
-  display: grid;
-  place-self: center;
+    display: grid;
+    place-self: center;
 }
 
 .transcriptTither {
-  display: grid;
-  place-self: center;
+    display: grid;
+    place-self: center;
 }
 
 table {
-  text-align: center;
-  border: none;
-  margin-bottom: 20px;
+    text-align: center;
+    border: none;
+    margin-bottom: 20px;
 }
 
 th {
-  padding: 5px;
-  background-color: rgb(115, 114, 114);
-  color: white;
-  border: 1px solid rgb(42, 42, 42);
-  border-collapse: collapse;
+    padding: 5px;
+    background-color: rgb(115, 114, 114);
+    color: white;
+    border: 1px solid rgb(42, 42, 42);
+    border-collapse: collapse;
 }
 
 td {
-  padding: 5px;
-  background-color: rgb(204, 205, 205);
+    padding: 5px;
+    background-color: rgb(204, 205, 205);
 }
 
 td a:hover {
-  transform: translateY(-2px) !important;
+    transform: translateY(-2px) !important;
 }
 
 .edit {
-  background-color: var(--green-background-color-normal);
-  padding: 5px;
-  border-radius: 8px;
-  transition: 500ms;
+    background-color: var(--green-background-color-normal);
+    padding: 5px;
+    border-radius: 8px;
+    transition: 500ms;
 }
 
 .edit:hover {
-  background-color: var(--green-background-color-hover);
+    background-color: var(--green-background-color-hover);
 }
 
 .remove {
-  background-color: var(--red-background-color-normal);
-  padding: 5px;
-  border-radius: 8px;
-  transition: 500ms;
+    background-color: var(--red-background-color-normal);
+    padding: 5px;
+    border-radius: 8px;
+    transition: 500ms;
 }
 
 .remove:hover {
-  background-color: var(--red-background-color-hover);
+    background-color: var(--red-background-color-hover);
 }
 
 .image {
-  width: 20px;
-  margin: 0px 10px 0px 10px;
+    width: 20px;
+    margin: 0px 10px 0px 10px;
 }
 
 .tableActions {
-  position: relative;
+    position: relative;
 }
 
 .successMessage {
-  background-color: #d4edda;
-  color: #155724;
-  padding: 10px;
-  margin-bottom: 15px;
-  margin-top: 20px;
-  border-radius: 10px;
-  width: 400px;
-  text-align: center;
-  display: grid;
-  place-self: center;
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    margin-bottom: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    display: grid;
+    place-self: center;
 }
 
 .errorMessage {
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-  width: 400px;
-  text-align: center;
-  display: grid;
-  place-self: center;
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+    display: grid;
+    place-self: center;
 }
 
 .selected td {
-  background-color: rgb(205, 232, 255) !important;
+    background-color: rgb(205, 232, 255) !important;
 }
 
 .selected {
-  border-bottom: 2px solid rgb(0, 117, 255);
-  border-top: 2px solid rgb(0, 117, 255);
+    border-bottom: 2px solid rgb(0, 117, 255);
+    border-top: 2px solid rgb(0, 117, 255);
 }
 
 .select {
-  width: 28px;
-  height: 28px;
+    width: 28px;
+    height: 28px;
 }
+
+.dialogCenter {
+    position: relative;
+}
+
+.confirmationModal {
+    width: min(90vw, 420px);
+    padding: 30px;
+    margin: auto;
+    border: none;
+    border-radius: 12px;
+    color: #222;
+    text-align: center;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 30%);
+}
+
+.confirmationModal::backdrop {
+    background-color: rgb(0 0 0 / 65%);
+}
+
+.confirmationModal p {
+    margin: 0 0 28px;
+    font-size: 1.1rem;
+}
+
+.confirmationActions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.confirmationActions button {
+    min-width: 110px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 500ms;
+}
+
+.confirmationConfirm {
+    background-color: var(--green-background-color-normal);
+}
+
+.confirmationConfirm:hover {
+    background-color: var(--green-background-color-hover);
+    transform: translateY(-5px);
+}
+
+.confirmationCancel {
+    background-color: var(--red-background-color-normal);
+}
+
+.confirmationCancel:hover {
+    background-color: var(--red-background-color-hover);
+    transform: translateY(-5px);
+}
+
 .crudTither {
-  display: flex;
-  flex: 1;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 25px;
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px;
 }
 
 .titherOptions {
-  display: grid;
-  flex-shrink: 0;
-  position: sticky;
-  top: 20px;
-  align-self: flex-start;
+    display: grid;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
 }
 
 .titherOptions button {
-  margin-top: 25px;
-  width: 200px;
-  height: 40px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  transition: 500ms;
-  display: inline-block;
+    margin-top: 25px;
+    width: 200px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 500ms;
+    display: inline-block;
 }
 
 .titherOptions button:enabled:hover {
-  transform: translateX(-10px);
+    transform: translateX(-10px);
 }
 
 button:disabled {
-  cursor: not-allowed;
+    cursor: not-allowed;
 }
 
 .removeSelected:enabled {
-  background-color: var(--red-background-color-normal);
-  color: white;
+    background-color: var(--red-background-color-normal);
+    color: white;
 }
 
 .removeSelected:enabled:hover {
-  background-color: var(--red-background-color-hover);
+    background-color: var(--red-background-color-hover);
 }
 
 .insertSelected:enabled {
-  background-color: var(--green-background-color-normal);
-  color: white;
+    background-color: var(--green-background-color-normal);
+    color: white;
 }
 
 .insertSelected:enabled:hover {
-  background-color: var(--green-background-color-hover);
+    background-color: var(--green-background-color-hover);
 }
 
 @media (max-width: 1100px) {
-  .transcript {
-    width: 95%;
-  }
-  .transcript th {
-    padding: 0px;
-  }
+    .transcript {
+        width: 95%;
+    }
+    .transcript th {
+        padding: 0px;
+    }
 
-  .transcript td {
-    padding: 0px;
-  }
-  .transcript .image {
-    width: 10px;
-    color: red;
-    margin: 0px 5px 0px 5px;
-  }
-  .visualizerArea {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    flex: 1;
-  }
+    .transcript td {
+        padding: 0px;
+    }
+    .transcript .image {
+        width: 10px;
+        color: red;
+        margin: 0px 5px 0px 5px;
+    }
+    .visualizerArea {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        flex: 1;
+    }
 }
 
 @media (max-width: 900px) {
-  table {
-    font-size: 11px;
-  }
+    table {
+        font-size: 11px;
+    }
 }
 
 @media (max-width: 600px) {
-  table {
-    font-size: 8px;
-    width: 95%;
-  }
-  th {
-    padding: 0px;
-  }
+    table {
+        font-size: 8px;
+        width: 95%;
+    }
+    th {
+        padding: 0px;
+    }
 
-  td {
-    padding: 0px;
-  }
-  .image {
-    width: 10px;
-    color: red;
-    margin: 0px 5px 0px 5px;
-  }
-  .visualizerArea {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    flex: 1;
-  }
+    td {
+        padding: 0px;
+    }
+    .image {
+        width: 10px;
+        color: red;
+        margin: 0px 5px 0px 5px;
+    }
+    .visualizerArea {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        flex: 1;
+    }
 }
