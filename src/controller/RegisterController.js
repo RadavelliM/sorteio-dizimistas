@@ -9,23 +9,6 @@ exports.Register = async (req, res) => {
     });
 };
 
-exports.Edit = async (req, res) => {
-    try {
-        const { id } = req.params;
-        const dizimistas = await TitherModel.getByID(id);
-        res.render("updateTither", {
-            dizimistas,
-            messages: {
-                success: req.flash("success"),
-                error: req.flash("error"),
-            },
-        });
-    } catch (e) {
-        console.log(e);
-        res.status(500).send("Erro ao carregar lista.");
-    }
-};
-
 exports.GetId = async (id) => {
     try {
         const dizimistas = await TitherModel.getByID(id);
@@ -37,10 +20,38 @@ exports.GetId = async (id) => {
     }
 };
 
-exports.CheckCellphone = async (cellphone, id) => {
+exports.CheckId = async (id) => {
     try {
-        const dizimistas = await TitherModel.getByCellPhone(cellphone, id);
+        const dizimistas = await TitherModel.getByID(id);
         return dizimistas;
+    } catch (e) {
+        console.log(e);
+        res.status(500).send("Erro ao carregar lista.");
+    }
+};
+
+exports.CheckCellphone = async (cellphone) => {
+    try {
+        const dizimistas = await TitherModel.getByCellPhone(cellphone);
+        return dizimistas;
+    } catch (e) {
+        console.log(e);
+        res.status(500).send("Erro ao carregar lista.");
+    }
+};
+
+exports.Edit = async (req, res) => {
+    try {
+        const { id, cellphone } = req.query;
+
+        const dizimistas = await TitherModel.getByIdAndCellphone(id, cellphone);
+        res.render("updateTither", {
+            dizimistas,
+            messages: {
+                success: req.flash("success"),
+                error: req.flash("error"),
+            },
+        });
     } catch (e) {
         console.log(e);
         res.status(500).send("Erro ao carregar lista.");
@@ -107,13 +118,27 @@ exports.GetAll = async (req, res) => {
 
 exports.Update = async (req, res) => {
     try {
-        const { id } = req.params;
-        const { phone } = req.body;
+        const { id, cellphone } = req.query;
+        const { code, phone } = req.body;
 
         const callId = await this.GetId(id);
         if (callId) {
             req.flash("error", "Nenhum dizimista com este id foi encontrado");
             return res.redirect("/cadastro-geral/editar/");
+        }
+
+        const checkId = await this.CheckId(code);
+        if (checkId.length > 0) {
+            if (checkId[0].dizimista_telefone == cellphone) {
+            } else {
+                req.flash(
+                    "error",
+                    "Um dizimista com este código já está cadastrado.",
+                );
+                return res.redirect(
+                    `/cadastro-geral/editar/infos?id=${id}&cellphone=${cellphone}`,
+                );
+            }
         }
 
         const callCellphone = await this.CheckCellphone(phone);
@@ -125,7 +150,9 @@ exports.Update = async (req, res) => {
                     "error",
                     "Um dizimista com este telefone já está cadastrado.",
                 );
-                return res.redirect(`/cadastro-geral/editar/${id}`);
+                return res.redirect(
+                    `/cadastro-geral/editar/infos?id=${id}&cellphone=${cellphone}`,
+                );
             }
         }
 

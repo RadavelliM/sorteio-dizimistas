@@ -21,8 +21,8 @@ router.get(
     "/cadastro-geral/editar/excluirvarios/:id",
     RegisterController.DeleteChain,
 );
-router.get("/cadastro-geral/editar/:id", RegisterController.Edit);
-router.post("/cadastro-geral/editar/:id", RegisterController.Update);
+router.get("/cadastro-geral/editar/infos", RegisterController.Edit);
+router.post("/cadastro-geral/editar/infos", RegisterController.Update);
 
 router.get("/cadastro-mensal", MonthlyTitherRegisterController.MonthlyRegister);
 router.post("/cadastro-mensal", MonthlyTitherRegisterController.Cadastrar);

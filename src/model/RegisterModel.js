@@ -138,6 +138,24 @@ class TitherModel {
         }
     }
 
+    static async getByIdAndCellphone(id, phone) {
+        try {
+            const db = await openDb();
+            return await db.all(
+                `
+                    SELECT * FROM DIZIMISTAS_TOTAIS DT
+                    INNER JOIN CATEGORIAS CT
+                    ON CT.categoria_id = DT.dizimista_categoria
+                    WHERE dizimista_id = ? AND dizimista_telefone = ?
+                `,
+                [id, phone],
+            );
+        } catch (e) {
+            console.error(e);
+            return false;
+        }
+    }
+
     static async getByCellPhone(cellphone) {
         try {
             const db = await openDb();
